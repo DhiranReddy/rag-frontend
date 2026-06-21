@@ -1,0 +1,163 @@
+import { getToken } from './auth';
+
+const BASE = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8000';
+
+export class ApiError extends Error {
+  constructor(public status: number, message: string) {
+    super(message);
+    this.name = 'ApiError';
+  }
+}
+
+async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const token = getToken();
+  const headers: Record<string, string> = {
+    ...(init.headers as Record<string, string>),
+  };
+  if (token) headers['Authorization'] = `Bearer ${token}`;
+  if (!(init.body instanceof FormData)) {
+    headers['Content-Type'] = 'application/json';
+  }
+
+  const res = await fetch(`${BASE}${path}`, { ...init, headers });
+  const ct = res.headers.get('content-type') ?? '';
+  const data = ct.includes('application/json') ? await res.json() : await res.text();
+
+  if (!res.ok) {
+    const detail =
+      typeof data === 'object' ? (data as { detail?: string }).detail ?? JSON.stringify(data) : data;
+    throw new ApiError(res.status, String(detail));
+  }
+
+  return data as T;
+}
+
+// ─── Auth ────────────────────────────────────────────────────
+export interface AuthResponse {
+  token: string;
+  user: { user_id: string; email: string; name: string; created_at: number };
+}
+
+export function apiLogin(email: string, password: string) {
+  return request<AuthResponse>('/auth/login', {
+    method: 'POST',
+    body: JSON.stringify({ email, password }),
+  });
+}
+
+
+export function apiSignup(email: string, password: string, name?: string) {
+  return request<AuthResponse>('/auth/signup', {
+    method: 'POST',
+    body: JSON.stringify({ email, password, name }),
+  });
+}
+
+export interface UserMeResponse {
+  user: { user_id: string; email: string; name: string; created_at: number };
+}
+
+export function apiMe() {
+  return request<UserMeResponse>('/auth/me');
+}
+
+
+// ─── Health ──────────────────────────────────────────────────
+export interface HealthResponse {
+  status: string;
+  provider: string;
+  timestamp: number;
+}
+
+export function apiHealth() {
+  return request<HealthResponse>('/health');
+}
+
+// ─── Documents ───────────────────────────────────────────────
+export interface DocumentInfo {
+  filename: string;
+  chunks: number;
+}
+
+export interface DocumentsListResponse {
+  documents: DocumentInfo[];
+  total: number;
+}
+
+export interface IngestResponse {
+  status: string;
+  message: string;
+  filename: string;
+  chunks_created: number;
+  timestamp: number;
+}
+
+export interface DeleteResponse {
+  status: string;
+  message: string;
+  chunks_deleted: number;
+}
+
+export function apiListDocuments() {
+  return request<DocumentsListResponse>('/documents/list');
+}
+
+export function apiUploadDocument(file: File) {
+  const form = new FormData();
+  form.append('file', file);
+  return request<IngestResponse>('/documents/upload', { method: 'POST', body: form });
+}
+
+export function apiDeleteDocument(filename: string) {
+  return request<DeleteResponse>(`/documents/${encodeURIComponent(filename)}`, {
+    method: 'DELETE',
+  });
+}
+
+// ─── Query ───────────────────────────────────────────────────
+export interface QueryResponse {
+  status: string;
+  answer: string;
+  confidence: number;
+  sources_used: number;
+  source_files: string[];
+  chunks_total: number;
+  processing_time: number;
+}
+
+export interface ApiChatMessage {
+  role: string;
+  text: string;
+}
+
+export function apiQuery(question: string, history: ApiChatMessage[] = [], top_k = 5) {
+  return request<QueryResponse>('/query', {
+    method: 'POST',
+    body: JSON.stringify({ question, history, top_k }),
+  });
+}
+
+// ─── Profile Edits ───────────────────────────────────────────
+export interface UpdateProfileRequest {
+  name?: string;
+  current_password?: string;
+  new_password?: string;
+}
+
+export interface UpdateProfileResponse {
+  status: string;
+  message: string;
+  user: {
+    user_id: string;
+    email: string;
+    name: string;
+    created_at: number;
+  };
+}
+
+export function apiUpdateProfile(data: UpdateProfileRequest) {
+  return request<UpdateProfileResponse>('/auth/update', {
+    method: 'POST',
+    body: JSON.stringify(data),
+  });
+}
