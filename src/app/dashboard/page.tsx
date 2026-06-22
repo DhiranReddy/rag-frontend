@@ -388,6 +388,7 @@ export default function DashboardPage() {
   // Feedback states
   const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' } | null>(null);
   const [hoveredDoc, setHoveredDoc] = useState<string | null>(null);
+  const [docToDelete, setDocToDelete] = useState<string | null>(null);
   const [hoveredThread, setHoveredThread] = useState<string | null>(null);
 
   // User profile edit states
@@ -588,24 +589,9 @@ export default function DashboardPage() {
   };
 
   // Document Deletion
-  const handleDeleteDoc = async (filename: string) => {
-    if (!confirm(`Are you sure you want to delete "${filename}"? This will remove all vector embeddings associated with it.`)) {
-      return;
-    }
-    try {
-      await apiDeleteDocument(filename);
-      showToast(`Deleted ${filename}`);
-      fetchDocuments();
-    } catch (err) {
-      console.error(`Failed deleting ${filename}:`, err);
-      if (isAuthError(err)) {
-        clearAuth();
-        router.replace('/login');
-        return;
-      }
-      const errMsg = err instanceof Error ? err.message : String(err);
-      showToast(`Failed to delete document: ${errMsg}`, 'error');
-    }
+  const handleDeleteDoc = (filename: string) => {
+    console.log("handleDeleteDoc initiated for:", filename);
+    setDocToDelete(filename);
   };
 
   // RAG Query Handler
@@ -1273,14 +1259,9 @@ export default function DashboardPage() {
                           </div>
                         )}
 
-                        {!isUser && (m.confidence !== undefined || m.processingTime !== undefined) && (
+                        {!isUser && m.processingTime !== undefined && (
                           <div style={{ display: 'flex', gap: '0.75rem', marginTop: '0.4rem', fontSize: '0.7rem', color: 'var(--color-navy-dim)', opacity: 0.7 }}>
-                            {m.confidence !== undefined && (
-                              <span>Score: {(m.confidence * 100).toFixed(1)}%</span>
-                            )}
-                            {m.processingTime !== undefined && (
-                              <span>Time: {m.processingTime.toFixed(2)}s</span>
-                            )}
+                            <span>Time: {m.processingTime.toFixed(2)}s</span>
                           </div>
                         )}
                       </div>
@@ -1491,7 +1472,11 @@ export default function DashboardPage() {
                       </div>
                     </div>
                     <button
-                      onClick={() => handleDeleteDoc(doc.filename)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        e.preventDefault();
+                        handleDeleteDoc(doc.filename);
+                      }}
                       style={{
                         background: 'none',
                         border: 'none',
@@ -1503,6 +1488,7 @@ export default function DashboardPage() {
                         alignItems: 'center',
                         justifyContent: 'center',
                         transition: 'background 0.15s',
+                        zIndex: 10,
                       }}
                       onMouseOver={(e) => e.currentTarget.style.backgroundColor = 'rgba(239, 68, 68, 0.08)'}
                       onMouseOut={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
@@ -1940,7 +1926,11 @@ export default function DashboardPage() {
                     
                     {isHovered && (
                       <button
-                        onClick={() => handleDeleteDoc(doc.filename)}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          e.preventDefault();
+                          handleDeleteDoc(doc.filename);
+                        }}
                         title="Delete document"
                         style={{
                           position: 'absolute',
@@ -1958,6 +1948,7 @@ export default function DashboardPage() {
                           borderRadius: '0.25rem',
                           backgroundColor: 'rgba(255,255,255,0.9)',
                           boxShadow: '0 1px 3px rgba(0,0,0,0.1)',
+                          zIndex: 10,
                         }}
                       >
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
@@ -2039,6 +2030,149 @@ export default function DashboardPage() {
         </div>
       )}
 
+      {/* Delete Confirmation Modal */}
+      {docToDelete && (
+        <div style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          width: '100vw',
+          height: '100vh',
+          backgroundColor: 'rgba(15, 23, 42, 0.4)',
+          backdropFilter: 'blur(8px)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          zIndex: 1100,
+          animation: 'fadeIn 0.2s ease-out',
+        }}>
+          <div style={{
+            backgroundColor: 'rgba(255, 255, 255, 0.98)',
+            border: '1px solid rgba(0, 0, 0, 0.08)',
+            boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
+            borderRadius: '1rem',
+            width: '90%',
+            maxWidth: '420px',
+            padding: '1.5rem 1.75rem',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '1.25rem',
+            transform: 'scale(1)',
+            animation: 'modalScale 0.2s cubic-bezier(0.34, 1.56, 0.64, 1)',
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+              <div style={{
+                backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                color: '#EF4444',
+                width: '40px',
+                height: '40px',
+                borderRadius: '50%',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0
+              }}>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <polyline points="3 6 5 6 21 6"/>
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                  <line x1="10" y1="11" x2="10" y2="17"/>
+                  <line x1="14" y1="11" x2="14" y2="17"/>
+                </svg>
+              </div>
+              <h3 style={{
+                fontSize: '1.1rem',
+                fontWeight: 600,
+                color: 'var(--color-navy)',
+                margin: 0,
+                fontFamily: 'var(--font-inter), sans-serif'
+              }}>Delete Document</h3>
+            </div>
+
+            <div>
+              <p style={{
+                fontSize: '0.88rem',
+                color: 'var(--color-navy-dim)',
+                lineHeight: '1.5',
+                margin: 0,
+                fontFamily: 'var(--font-inter), sans-serif'
+              }}>
+                Are you sure you want to delete <strong style={{ color: 'var(--color-navy)', wordBreak: 'break-all' }}>"{docToDelete}"</strong>?
+              </p>
+              <p style={{
+                fontSize: '0.8rem',
+                color: '#EF4444',
+                marginTop: '0.6rem',
+                margin: '0.6rem 0 0 0',
+                fontWeight: 500,
+                fontFamily: 'var(--font-inter), sans-serif'
+              }}>
+                Warning: This will permanently remove the file from storage and erase all associated vector chunks. This cannot be undone.
+              </p>
+            </div>
+
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', marginTop: '0.25rem' }}>
+              <button
+                onClick={() => setDocToDelete(null)}
+                style={{
+                  padding: '0.5rem 1rem',
+                  borderRadius: '0.5rem',
+                  border: '1px solid var(--color-border)',
+                  backgroundColor: 'white',
+                  color: 'var(--color-navy)',
+                  fontSize: '0.85rem',
+                  fontWeight: 500,
+                  cursor: 'pointer',
+                  transition: 'background-color 0.15s',
+                  fontFamily: 'var(--font-inter), sans-serif'
+                }}
+                onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#F8FAFC'}
+                onMouseOut={(e) => e.currentTarget.style.backgroundColor = 'white'}
+              >
+                Cancel
+              </button>
+              <button
+                onClick={async () => {
+                  const filename = docToDelete;
+                  setDocToDelete(null);
+                  console.log("Delete confirmed for:", filename);
+                  try {
+                    const res = await apiDeleteDocument(filename);
+                    console.log("Delete API call succeeded:", res);
+                    showToast(`Deleted ${filename}`);
+                    fetchDocuments();
+                  } catch (err) {
+                    console.error(`Failed deleting ${filename}:`, err);
+                    if (isAuthError(err)) {
+                      clearAuth();
+                      router.replace('/login');
+                      return;
+                    }
+                    const errMsg = err instanceof Error ? err.message : String(err);
+                    showToast(`Failed to delete document: ${errMsg}`, 'error');
+                  }
+                }}
+                style={{
+                  padding: '0.5rem 1rem',
+                  borderRadius: '0.5rem',
+                  border: 'none',
+                  backgroundColor: '#EF4444',
+                  color: 'white',
+                  fontSize: '0.85rem',
+                  fontWeight: 500,
+                  cursor: 'pointer',
+                  transition: 'background-color 0.15s',
+                  fontFamily: 'var(--font-inter), sans-serif'
+                }}
+                onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#DC2626'}
+                onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#EF4444'}
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Inject custom CSS keyframes dynamically */}
       <style jsx global>{`
         @keyframes spin {
@@ -2051,6 +2185,14 @@ export default function DashboardPage() {
         @keyframes slideIn {
           from { transform: translateY(1rem); opacity: 0; }
           to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes fadeIn {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+        @keyframes modalScale {
+          from { transform: scale(0.95); opacity: 0; }
+          to { transform: scale(1); opacity: 1; }
         }
       `}</style>
     </div>
