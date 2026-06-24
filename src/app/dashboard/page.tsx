@@ -2096,7 +2096,7 @@ export default function DashboardPage() {
                 margin: 0,
                 fontFamily: 'var(--font-inter), sans-serif'
               }}>
-                Are you sure you want to delete <strong style={{ color: 'var(--color-navy)', wordBreak: 'break-all' }}>"{docToDelete}"</strong>?
+                Are you sure you want to delete <strong style={{ color: 'var(--color-navy)', wordBreak: 'break-all' }}>&ldquo;{docToDelete}&rdquo;</strong>?
               </p>
               <p style={{
                 fontSize: '0.8rem',
