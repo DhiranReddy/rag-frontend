@@ -1,6 +1,7 @@
 import { getToken } from './auth';
 
-const BASE = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8000';
+const rawBase = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8000';
+const BASE = rawBase.endsWith('/') ? rawBase.slice(0, -1) : rawBase;
 
 export class ApiError extends Error {
   constructor(public status: number, message: string) {
