@@ -162,3 +162,28 @@ export function apiUpdateProfile(data: UpdateProfileRequest) {
     body: JSON.stringify(data),
   });
 }
+
+// ─── Usage & Rate Limits ─────────────────────────────────────
+export interface UsageResponse {
+  is_pro: boolean;
+  uploads_used: number;
+  uploads_limit: number | null;  // null = unlimited (Pro)
+  queries_used: number;
+  queries_limit: number | null;  // null = unlimited (Pro)
+  reset_date: string;
+}
+
+export function apiGetUsage() {
+  return request<UsageResponse>('/usage');
+}
+
+// ─── Razorpay Payments ───────────────────────────────────────
+export interface RazorpayPaymentLinkResponse {
+  checkout_url: string;
+}
+
+export function apiCreateRazorpayPaymentLink() {
+  return request<RazorpayPaymentLinkResponse>('/razorpay/create-payment-link', {
+    method: 'POST',
+  });
+}
