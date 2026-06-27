@@ -75,6 +75,8 @@ jobs:
         run: npm run lint
 
       - name: Build Next.js Bundle
+        env:
+          NEXT_PUBLIC_API_URL: https://atlas-rag-docs.duckdns.org
         run: npm run build
 
       # 6. Render Deployment
@@ -94,10 +96,12 @@ jobs:
       - name: Trigger Render Webhook Deploy
         if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
         env:
-          DECRYPTED_SECRET: ${{ secrets[steps.load-secret.outputs.secret_name] }}
+          SECRET_NAME: ${{ steps.load-secret.outputs.secret_name }}
+          SECRETS_JSON: ${{ toJSON(secrets) }}
         run: |
-          if [ -z "$DECRYPTED_SECRET" ]; then
-            echo "Error: Secret '${{ steps.load-secret.outputs.secret_name }}' is not set in GitHub Secrets. Skipping deploy."
+          DECRYPTED_SECRET=$(echo "$SECRETS_JSON" | jq -r --arg name "$SECRET_NAME" '.[$name]')
+          if [ -z "$DECRYPTED_SECRET" ] || [ "$DECRYPTED_SECRET" = "null" ]; then
+            echo "Error: Secret '$SECRET_NAME' is not set in GitHub Secrets. Skipping deploy."
             exit 1
           fi
           curl -f -X POST "$DECRYPTED_SECRET"
