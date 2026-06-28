@@ -11,6 +11,8 @@ import {
   apiUpdateProfile,
   apiGetUsage,
   apiCreateRazorpayPaymentLink,
+  apiCreateRazorpayOrder,
+  apiVerifyRazorpayPayment,
   apiAuth0Exchange,
 } from '@/lib/api';
 
@@ -317,18 +319,77 @@ export default function DashboardPage() {
     }
   }, [ready, fetchUsage]);
 
-  // Upgrade redirect handler
+  // Upgrade redirect handler (Standard Web Checkout)
   const handleUpgradeToPro = useCallback(async () => {
+    if (typeof window === 'undefined') return;
+    const RazorpayClass = (window as any).Razorpay;
+    if (!RazorpayClass) {
+      showToast('Razorpay payment gateway is loading. Please try again in a moment.', 'error');
+      return;
+    }
+
     setUpgrading(true);
     try {
-      const { checkout_url } = await apiCreateRazorpayPaymentLink();
-      window.location.href = checkout_url;
+      // 1. Create a Razorpay Order (83000 INR paise = 830 INR)
+      const order = await apiCreateRazorpayOrder(83000, 'INR');
+
+      // 2. Open standard checkout payment modal
+      const options = {
+        key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
+        amount: order.amount,
+        currency: order.currency,
+        name: "Atlas",
+        description: "Atlas Pro Subscription - 1 Month",
+        order_id: order.order_id,
+        handler: async function (response: any) {
+          setUpgrading(true);
+          try {
+            // 3. Verify signature on backend
+            await apiVerifyRazorpayPayment({
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_order_id: response.razorpay_order_id,
+              razorpay_signature: response.razorpay_signature,
+            });
+            showToast("🎉 Welcome to Atlas Pro! Your subscription is now active.", "success");
+            fetchUsage();
+            apiMe().then(res => {
+              setLocalUser(res.user);
+              setUser(res.user);
+            }).catch(() => {});
+          } catch (err) {
+            const msg = err instanceof Error ? err.message : String(err);
+            showToast(`Verification failed: ${msg}`, "error");
+          } finally {
+            setUpgrading(false);
+          }
+        },
+        prefill: {
+          name: user?.name || "",
+          email: user?.email || ""
+        },
+        theme: {
+          color: "#1C1E2E"
+        },
+        modal: {
+          ondismiss: function() {
+            showToast("Payment cancelled — you can upgrade anytime.", "error");
+            setUpgrading(false);
+          }
+        }
+      };
+
+      const rzp = new RazorpayClass(options);
+      rzp.on('payment.failed', function (resp: any) {
+        showToast(`Payment failed: ${resp.error.description}`, 'error');
+        setUpgrading(false);
+      });
+      rzp.open();
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
       showToast(msg || 'Failed to start checkout. Please try again.', 'error');
       setUpgrading(false);
     }
-  }, []);
+  }, [user, fetchUsage]);
 
   // Ingest loop handler
   const handleUploadFiles = async (files: FileList) => {

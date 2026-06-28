@@ -204,3 +204,33 @@ export function apiCreateRazorpayPaymentLink() {
     method: 'POST',
   });
 }
+
+export interface RazorpayOrderResponse {
+  order_id: string;
+  amount: number;
+  currency: string;
+}
+
+export function apiCreateRazorpayOrder(amount: number, currency: string = 'USD') {
+  return request<RazorpayOrderResponse>('/razorpay/create-order', {
+    method: 'POST',
+    body: JSON.stringify({ amount, currency }),
+  });
+}
+
+export interface RazorpayVerifyResponse {
+  status: string;
+  message: string;
+}
+
+export function apiVerifyRazorpayPayment(payload: {
+  razorpay_payment_id: string;
+  razorpay_order_id: string;
+  razorpay_signature: string;
+}) {
+  return request<RazorpayVerifyResponse>('/razorpay/verify-payment', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
