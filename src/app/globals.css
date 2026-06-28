@@ -101,15 +101,19 @@ a {
   cursor: not-allowed;
 }
 
-/* ===== STICKY NAV ===== */
+/* ===== FIXED NAV ===== */
 .top-nav {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 100;
-  background-color: rgba(236, 234, 228, 0.82);
+  background-color: rgba(236, 234, 228, 0.88);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
 }
+
 
 
 /* ===== STATS ROW ===== */

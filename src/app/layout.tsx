@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { EB_Garamond, Manrope, IBM_Plex_Mono } from 'next/font/google';
+import { GoogleAnalytics } from '@next/third-parties/google';
 import './globals.css';
 
 const garamond = EB_Garamond({
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         {children}
       </body>
+      <GoogleAnalytics gaId="G-XDMYGRFYVY" />
     </html>
   );
 }
