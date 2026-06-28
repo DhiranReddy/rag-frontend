@@ -1,15 +1,17 @@
 'use client';
 import React, { useRef, useEffect } from 'react';
-import { ChatThread } from '@/lib/types';
+import { ChatThread, DocumentInfo } from '@/lib/types';
 
 interface ChatTabProps {
   activeThread: ChatThread | null;
+  documents: DocumentInfo[];
   documentsCount: number;
   querying: boolean;
   inputValue: string;
   setInputValue: (val: string) => void;
   onSendQuery: (text: string) => void;
   onTriggerFileUpload: () => void;
+  onDeleteDoc: (filename: string) => void;
   uploading: boolean;
   onExportConversation: () => void;
 }
@@ -292,17 +294,20 @@ function renderMessageText(text: string) {
 
 export default function ChatTab({
   activeThread,
+  documents,
   documentsCount,
   querying,
   inputValue,
   setInputValue,
   onSendQuery,
   onTriggerFileUpload,
+  onDeleteDoc,
   uploading,
   onExportConversation,
 }: ChatTabProps) {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const [hoveredDoc, setHoveredDoc] = React.useState<string | null>(null);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -332,7 +337,10 @@ export default function ChatTab({
   };
 
   return (
-    <div style={{ flex: 1, display: 'flex', flexDirection: 'column', backgroundColor: 'var(--color-cream)', position: 'relative', overflow: 'hidden', height: '100%' }}>
+    <div style={{ flex: 1, display: 'flex', height: '100%', overflow: 'hidden' }}>
+
+      {/* ===== MAIN CHAT AREA ===== */}
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', backgroundColor: 'var(--color-cream)', position: 'relative', overflow: 'hidden', height: '100%' }}>
       {/* Subtle Top Glow */}
       <div style={{ position: 'absolute', top: '-80px', left: '15%', right: '15%', height: '120px', background: 'radial-gradient(ellipse at center, rgba(37,99,235,0.12) 0%, transparent 70%)', filter: 'blur(40px)', zIndex: 0, pointerEvents: 'none' }} />
 
@@ -612,6 +620,139 @@ export default function ChatTab({
           <span><span style={{ opacity: 0.6 }}>Enter to send</span> <span style={{ margin: '0 0.35rem', opacity: 0.4 }}>·</span> <span style={{ opacity: 0.6 }}>Shift + Enter for newline</span></span>
         </div>
       </div>
+      </div>
+      {/* ===== RIGHT PANEL — Knowledge Base ===== */}
+      <div style={{
+        width: '252px',
+        flexShrink: 0,
+        borderLeft: '1px solid rgba(0,0,0,0.07)',
+        backgroundColor: 'var(--color-cream)',
+        display: 'flex',
+        flexDirection: 'column',
+        height: '100%',
+        overflow: 'hidden',
+        padding: '0 0.75rem 1.25rem',
+      }}>
+        {/* Panel header (height and alignment matches ChatTab header) */}
+        <div style={{
+          height: '61.5px',
+          display: 'flex',
+          alignItems: 'center',
+          borderBottom: '1px solid rgba(0,0,0,0.05)',
+          marginBottom: '1rem',
+          padding: '0 0.5rem',
+        }}>
+          <h3 style={{
+            fontSize: '0.65rem',
+            textTransform: 'uppercase',
+            letterSpacing: '0.12em',
+            color: 'var(--color-navy-dim)',
+            margin: 0,
+            fontFamily: 'var(--font-inter), sans-serif',
+            fontWeight: 600
+          }}>
+            Knowledge Base
+          </h3>
+        </div>
+
+        {/* Document list */}
+        <div style={{ flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column' }}>
+          {documents.length === 0 ? (
+            <div style={{ textAlign: 'center', paddingTop: '3rem', opacity: 0.5, paddingLeft: '0.5rem', paddingRight: '0.5rem' }}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-navy-dim)" strokeWidth="1.5" style={{ margin: '0 auto 0.6rem', display: 'block' }}><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <p style={{ fontSize: '0.75rem', color: 'var(--color-navy-dim)', fontFamily: 'var(--font-inter), sans-serif', lineHeight: 1.45 }}>No files indexed yet.</p>
+            </div>
+          ) : (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.15rem' }}>
+              {documents.map((doc, i) => {
+                const isHovered = hoveredDoc === doc.filename;
+                return (
+                  <div
+                    key={i}
+                    onMouseEnter={() => setHoveredDoc(doc.filename)}
+                    onMouseLeave={() => setHoveredDoc(null)}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '0.6rem',
+                      padding: '0.55rem 0.75rem',
+                      borderRadius: '0.5rem',
+                      backgroundColor: isHovered ? 'rgba(0,0,0,0.03)' : 'transparent',
+                      position: 'relative',
+                      transition: 'background 0.15s',
+                    }}
+                  >
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--color-navy-dim)" strokeWidth="1.75" style={{ flexShrink: 0 }}><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    <div style={{ flex: 1, overflow: 'hidden' }}>
+                      <div style={{ fontSize: '0.82rem', fontWeight: 500, color: 'var(--color-navy)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', fontFamily: 'var(--font-mono), monospace' }}>
+                        {doc.filename}
+                      </div>
+                      <div style={{ fontSize: '0.67rem', color: 'var(--color-navy-dim)', fontFamily: 'var(--font-inter), sans-serif', marginTop: '0.02rem' }}>
+                        {doc.chunks} chunk{doc.chunks === 1 ? '' : 's'}
+                      </div>
+                    </div>
+                    <button
+                      onClick={() => onDeleteDoc(doc.filename)}
+                      title="Remove document"
+                      style={{
+                        background: 'none',
+                        border: 'none',
+                        cursor: 'pointer',
+                        padding: '2px',
+                        color: '#EF4444',
+                        opacity: isHovered ? 0.8 : 0,
+                        transition: 'opacity 0.15s, color 0.15s',
+                        flexShrink: 0,
+                        display: 'flex',
+                        alignItems: 'center'
+                      }}
+                      onMouseEnter={(e) => e.currentTarget.style.color = '#DC2626'}
+                      onMouseLeave={(e) => e.currentTarget.style.color = '#EF4444'}
+                    >
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+        {/* Action Button Section */}
+        <div style={{ paddingTop: '0.75rem', borderTop: '1px solid rgba(0,0,0,0.05)', display: 'flex', justifyContent: 'center' }}>
+          <button
+            onClick={onTriggerFileUpload}
+            disabled={uploading}
+            style={{
+              width: '100%',
+              padding: '0.6rem 1rem',
+              fontSize: '0.8rem',
+              fontWeight: 500,
+              borderRadius: '9999px',
+              border: 'none',
+              backgroundColor: 'var(--color-navy)',
+              color: 'var(--color-cream)',
+              cursor: uploading ? 'not-allowed' : 'pointer',
+              fontFamily: 'var(--font-inter), sans-serif',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '6px',
+              transition: 'background-color 0.2s, color 0.2s',
+              opacity: uploading ? 0.5 : 1,
+            }}
+            onMouseEnter={(e) => { if (!uploading) { e.currentTarget.style.backgroundColor = 'var(--color-navy-hover)'; e.currentTarget.style.color = 'var(--color-white)'; }}}
+            onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'var(--color-navy)'; e.currentTarget.style.color = 'var(--color-cream)'; }}
+          >
+            {uploading ? (
+              <><div style={{ width: 12, height: 12, borderRadius: '50%', border: '1.5px solid var(--color-cream)', borderTopColor: 'transparent', animation: 'spin 0.8s linear infinite' }} /> Uploading...</>
+            ) : (
+              <><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add document</>
+            )}
+          </button>
+        </div>
+      </div>
+
     </div>
   );
 }

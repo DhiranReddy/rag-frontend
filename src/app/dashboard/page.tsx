@@ -1,7 +1,7 @@
 'use client';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
-import { isAuthenticated, clearAuth, setUser, AuthUser } from '@/lib/auth';
+import { isAuthenticated, clearAuth, setUser, setToken, AuthUser } from '@/lib/auth';
 import {
   apiListDocuments,
   apiUploadDocument,
@@ -11,6 +11,7 @@ import {
   apiUpdateProfile,
   apiGetUsage,
   apiCreateRazorpayPaymentLink,
+  apiAuth0Exchange,
 } from '@/lib/api';
 
 // Shared interfaces & components
@@ -192,6 +193,31 @@ export default function DashboardPage() {
   // Verify auth session on mount
   useEffect(() => {
     async function verifySession() {
+      // 1. Try to check Auth0 session first
+      try {
+        const profileRes = await fetch('/auth/profile');
+        if (profileRes.ok) {
+          const tokenRes = await fetch('/auth/access-token');
+          if (tokenRes.ok) {
+            const tokenData = await tokenRes.json();
+            const accessToken = tokenData.token || tokenData.access_token;
+            if (accessToken) {
+              const exchangeRes = await apiAuth0Exchange(accessToken);
+              setToken(exchangeRes.token);
+              setUser(exchangeRes.user);
+              setLocalUser(exchangeRes.user);
+              setProfileName(exchangeRes.user.name || '');
+              loadThreads(exchangeRes.user.user_id);
+              setReady(true);
+              return;
+            }
+          }
+        }
+      } catch (err) {
+        console.error('Auth0 session check failed:', err);
+      }
+
+      // 2. Fallback to standard token auth
       if (!isAuthenticated()) {
         router.replace('/login');
         return;
@@ -605,7 +631,7 @@ export default function DashboardPage() {
         onDeleteThread={handleDeleteThread}
         onLogout={() => {
           clearAuth();
-          router.push('/login');
+          window.location.href = '/auth/logout';
         }}
         usageData={usageData}
         upgrading={upgrading}
@@ -616,12 +642,14 @@ export default function DashboardPage() {
       {activeTab === 'Chat' && (
         <ChatTab
           activeThread={activeThread}
+          documents={documents}
           documentsCount={documents.length}
           querying={querying}
           inputValue={inputValue}
           setInputValue={setInputValue}
           onSendQuery={handleQuery}
           onTriggerFileUpload={() => fileInputRef.current?.click()}
+          onDeleteDoc={setDocToDelete}
           uploading={uploading}
           onExportConversation={exportConversation}
         />

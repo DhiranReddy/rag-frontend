@@ -41,8 +41,17 @@ export default function LandingPage() {
         </div>
       </nav>
 
+      {/* Nav spacer to prevent content from hiding under fixed nav */}
+      <div style={{ height: '4rem' }} />
+
       {/* ===== HERO ===== */}
-      <section className="container" style={{ paddingTop: '4rem', paddingBottom: '6rem' }}>
+      <section className="container" style={{ 
+        paddingTop: '1.5rem', 
+        paddingBottom: '4.5rem',
+        minHeight: 'calc(100vh - 4rem)',
+        display: 'flex',
+        alignItems: 'center',
+      }}>
         <div style={{ maxWidth: '900px' }}>
           {/* Pill tag */}
           <div style={{
@@ -50,7 +59,7 @@ export default function LandingPage() {
             padding: '5px 14px', borderRadius: '9999px',
             border: '1px solid rgba(0,0,0,0.12)',
             fontSize: '0.8rem', color: 'var(--color-navy-dim)',
-            marginBottom: '2.75rem', backgroundColor: 'transparent',
+            marginBottom: '1.5rem', backgroundColor: 'transparent',
             fontFamily: 'var(--font-inter), sans-serif',
             fontWeight: 500, letterSpacing: '0.01em',
           }}>

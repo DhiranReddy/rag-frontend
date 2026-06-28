@@ -60,7 +60,7 @@ export default function SignupPage() {
     <div style={{ display: 'flex', height: '100vh', width: '100vw', overflow: 'hidden' }}>
       
       {/* Left Pane - Form */}
-      <div style={{ flex: 1, backgroundColor: 'var(--color-cream)', position: 'relative', display: 'flex', flexDirection: 'column' }}>
+      <div style={{ flex: 1, backgroundColor: 'var(--color-cream)', position: 'relative', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
         
         {/* Top bar */}
         <div style={{ padding: '1.25rem 2.5rem' }}>
@@ -83,15 +83,15 @@ export default function SignupPage() {
         <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0 3.5rem' }}>
           <div style={{ width: '100%', maxWidth: '380px' }}>
             
-            <h1 style={{ fontSize: 'clamp(2rem, 3.5vw, 2.75rem)', color: 'var(--color-navy)', marginBottom: '0.4rem', lineHeight: '1.05', letterSpacing: '-0.03em', fontFamily: 'var(--font-serif), serif', fontWeight: 400 }}>
-              Begin your<br /><i style={{ color: 'var(--color-navy-dim)' }}>reading</i><br />room.
+            <h1 style={{ fontSize: 'clamp(1.9rem, 3.2vw, 2.4rem)', color: 'var(--color-navy)', marginBottom: '0.4rem', lineHeight: '1.1', letterSpacing: '-0.03em', fontFamily: 'var(--font-serif), serif', fontWeight: 400 }}>
+              Begin your <i style={{ color: 'var(--color-navy-dim)' }}>reading</i> room.
             </h1>
             
-            <p style={{ fontSize: '0.875rem', color: 'var(--color-navy-dim)', marginBottom: '1.5rem', fontFamily: 'var(--font-inter), sans-serif', fontWeight: 400 }}>
+            <p style={{ fontSize: '0.875rem', color: 'var(--color-navy-dim)', marginBottom: '1.35rem', fontFamily: 'var(--font-inter), sans-serif', fontWeight: 400 }}>
               Free forever for individual researchers.
             </p>
 
-            <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+            <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
               <div>
                 <label style={labelStyle} htmlFor="name">FULL NAME</label>
                 <input
@@ -146,9 +146,50 @@ export default function SignupPage() {
               >
                 {loading ? 'Creating…' : 'Create workspace ↗'}
               </button>
+
+              <div style={{ display: 'flex', alignItems: 'center', margin: '0.75rem 0', gap: '0.75rem' }}>
+                <div style={{ flex: 1, height: '1px', backgroundColor: 'rgba(28, 30, 46, 0.08)' }} />
+                <span style={{ fontSize: '0.7rem', color: 'var(--color-navy-dim)', fontWeight: 600, letterSpacing: '0.05em' }}>OR</span>
+                <div style={{ flex: 1, height: '1px', backgroundColor: 'rgba(28, 30, 46, 0.08)' }} />
+              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  window.location.href = '/auth/login?screen_hint=signup&returnTo=/dashboard';
+                }}
+                style={{
+                  width: '100%',
+                  padding: '0.85rem',
+                  fontSize: '0.85rem',
+                  borderRadius: '9999px',
+                  border: '1px solid rgba(28, 30, 46, 0.12)',
+                  background: 'transparent',
+                  color: 'var(--color-navy)',
+                  cursor: 'pointer',
+                  fontWeight: 500,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '0.5rem',
+                  fontFamily: 'var(--font-inter), sans-serif',
+                  transition: 'background-color 0.2s, border-color 0.2s',
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.backgroundColor = 'rgba(28, 30, 46, 0.03)';
+                  e.currentTarget.style.borderColor = 'rgba(28, 30, 46, 0.2)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.backgroundColor = 'transparent';
+                  e.currentTarget.style.borderColor = 'rgba(28, 30, 46, 0.12)';
+                }}
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                Continue with Social Signup
+              </button>
             </form>
 
-            <p style={{ textAlign: 'center', marginTop: '1.25rem', fontSize: '0.875rem', color: 'var(--color-navy-dim)', fontFamily: 'var(--font-inter), sans-serif', fontWeight: 400 }}>
+            <p style={{ textAlign: 'center', marginTop: '1rem', fontSize: '0.875rem', color: 'var(--color-navy-dim)', fontFamily: 'var(--font-inter), sans-serif', fontWeight: 400 }}>
               Already have an account?{' '}
               <Link href="/login" style={{ color: 'var(--color-navy)', fontWeight: 600 }}>Sign in</Link>
             </p>

@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { apiLogin } from '@/lib/api';
@@ -11,6 +11,17 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      const err = params.get('error');
+      if (err) {
+        setError(err);
+        window.history.replaceState({}, '', '/login');
+      }
+    }
+  }, []);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -55,7 +66,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div style={{ display: 'flex', minHeight: '100vh', width: '100vw' }}>
+    <div style={{ display: 'flex', height: '100vh', width: '100vw', overflow: 'hidden' }}>
 
       {/* ===== LEFT PANE — Crumpled Paper ===== */}
       <div
@@ -144,6 +155,7 @@ export default function LoginPage() {
           display: 'flex',
           flexDirection: 'column',
           position: 'relative',
+          overflow: 'hidden',
         }}
       >
         {/* Back button */}
@@ -182,7 +194,7 @@ export default function LoginPage() {
           <div style={{ width: '100%', maxWidth: '360px' }}>
             <h1
               style={{
-                fontSize: '3rem',
+                fontSize: '2.6rem',
                 color: 'var(--color-navy)',
                 marginBottom: '0.4rem',
                 letterSpacing: '-0.03em',
@@ -197,7 +209,7 @@ export default function LoginPage() {
               style={{
                 fontSize: '0.95rem',
                 color: 'var(--color-navy-dim)',
-                marginBottom: '3rem',
+                marginBottom: '2rem',
                 fontFamily: 'var(--font-inter), sans-serif',
                 fontWeight: 400,
               }}
@@ -205,7 +217,7 @@ export default function LoginPage() {
               Sign in to your reading room.
             </p>
 
-            <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
+            <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.6rem' }}>
               <div>
                 <label style={labelStyle} htmlFor="loginEmail">EMAIL</label>
                 <input
@@ -263,12 +275,53 @@ export default function LoginPage() {
               >
                 {loading ? 'Signing in…' : 'Sign in ↗'}
               </button>
+
+              <div style={{ display: 'flex', alignItems: 'center', margin: '0.85rem 0', gap: '0.75rem' }}>
+                <div style={{ flex: 1, height: '1px', backgroundColor: 'rgba(28, 30, 46, 0.08)' }} />
+                <span style={{ fontSize: '0.7rem', color: 'var(--color-navy-dim)', fontWeight: 600, letterSpacing: '0.05em' }}>OR</span>
+                <div style={{ flex: 1, height: '1px', backgroundColor: 'rgba(28, 30, 46, 0.08)' }} />
+              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  window.location.href = '/auth/login?returnTo=/dashboard';
+                }}
+                style={{
+                  width: '100%',
+                  padding: '0.85rem',
+                  fontSize: '0.85rem',
+                  borderRadius: '9999px',
+                  border: '1px solid rgba(28, 30, 46, 0.12)',
+                  background: 'transparent',
+                  color: 'var(--color-navy)',
+                  cursor: 'pointer',
+                  fontWeight: 500,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '0.5rem',
+                  fontFamily: 'var(--font-inter), sans-serif',
+                  transition: 'background-color 0.2s, border-color 0.2s',
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.backgroundColor = 'rgba(28, 30, 46, 0.03)';
+                  e.currentTarget.style.borderColor = 'rgba(28, 30, 46, 0.2)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.backgroundColor = 'transparent';
+                  e.currentTarget.style.borderColor = 'rgba(28, 30, 46, 0.12)';
+                }}
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                Continue with Social Login
+              </button>
             </form>
 
             <p
               style={{
                 textAlign: 'center',
-                marginTop: '2rem',
+                marginTop: '1.6rem',
                 fontSize: '0.875rem',
                 color: 'var(--color-navy-dim)',
                 fontFamily: 'var(--font-inter), sans-serif',

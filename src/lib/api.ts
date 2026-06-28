@@ -62,6 +62,23 @@ export function apiMe() {
   return request<UserMeResponse>('/auth/me');
 }
 
+export interface Auth0ExchangeResponse {
+  token: string;
+  user: {
+    user_id: string;
+    email: string;
+    name: string;
+    created_at: number;
+  };
+}
+
+export function apiAuth0Exchange(accessToken: string) {
+  return request<Auth0ExchangeResponse>('/auth/oauth/exchange', {
+    method: 'POST',
+    body: JSON.stringify({ accessToken }),
+  });
+}
+
 
 // ─── Health ──────────────────────────────────────────────────
 export interface HealthResponse {
