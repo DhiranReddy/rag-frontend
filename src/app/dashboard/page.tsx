@@ -768,6 +768,7 @@ export default function DashboardPage() {
           onDeleteDoc={setDocToDelete}
           uploading={uploading}
           onExportConversation={exportConversation}
+          showToast={showToast}
         />
       )}
 

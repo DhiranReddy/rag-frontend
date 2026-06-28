@@ -176,13 +176,38 @@ export default function Sidebar({
                 fontSize: '0.82rem',
                 color: 'var(--color-navy)',
                 paddingLeft: '2rem',
-                paddingRight: '0.5rem',
+                paddingRight: '1.75rem',
                 paddingTop: '0.4rem',
                 paddingBottom: '0.4rem',
                 outline: 'none',
                 fontFamily: 'var(--font-inter), sans-serif',
               }}
             />
+            {searchQuery && (
+              <button
+                onClick={() => setSearchQuery('')}
+                title="Clear search"
+                style={{
+                  position: 'absolute',
+                  right: 6,
+                  top: '50%',
+                  transform: 'translateY(-50%)',
+                  background: 'none',
+                  border: 'none',
+                  cursor: 'pointer',
+                  color: 'var(--color-navy-dim)',
+                  opacity: 0.5,
+                  padding: '2px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+                onMouseEnter={(e) => e.currentTarget.style.opacity = '1'}
+                onMouseLeave={(e) => e.currentTarget.style.opacity = '0.5'}
+              >
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            )}
           </div>
         </div>
 

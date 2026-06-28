@@ -14,6 +14,7 @@ interface ChatTabProps {
   onDeleteDoc: (filename: string) => void;
   uploading: boolean;
   onExportConversation: () => void;
+  showToast?: (message: string, type?: 'success' | 'error') => void;
 }
 
 function parseInline(str: string): React.ReactNode[] {
@@ -304,6 +305,7 @@ export default function ChatTab({
   onDeleteDoc,
   uploading,
   onExportConversation,
+  showToast,
 }: ChatTabProps) {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -521,10 +523,59 @@ export default function ChatTab({
                       </div>
                     )}
 
-                    {!isUser && m.processingTime !== undefined && (
-                      <div style={{ display: 'flex', gap: '0.75rem', marginTop: '0.4rem', fontSize: '0.7rem', color: 'var(--color-navy-dim)', opacity: 0.7 }}>
-                        <span>Time: {m.processingTime.toFixed(2)}s</span>
-                        {m.confidence !== undefined && <span>Confidence: {(m.confidence * 100).toFixed(0)}%</span>}
+                    {!isUser && (
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginTop: '0.5rem', flexWrap: 'wrap' }}>
+                        {m.processingTime !== undefined && (
+                          <span style={{ fontSize: '0.7rem', color: 'var(--color-navy-dim)', opacity: 0.7 }}>
+                            Time: {m.processingTime.toFixed(2)}s
+                          </span>
+                        )}
+                        {m.confidence !== undefined && (
+                          <span style={{ fontSize: '0.7rem', color: 'var(--color-navy-dim)', opacity: 0.7 }}>
+                            Confidence: {(m.confidence * 100).toFixed(0)}%
+                          </span>
+                        )}
+                        <button
+                          onClick={() => {
+                            navigator.clipboard.writeText(m.text);
+                            if (showToast) {
+                              showToast('Copied answer to clipboard!', 'success');
+                            } else {
+                              alert('Copied to clipboard');
+                            }
+                          }}
+                          title="Copy answer to clipboard"
+                          style={{
+                            background: 'none',
+                            border: 'none',
+                            cursor: 'pointer',
+                            color: 'var(--color-navy-dim)',
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '3px',
+                            fontSize: '0.7rem',
+                            padding: '2px 6px',
+                            borderRadius: '4px',
+                            marginLeft: 'auto',
+                            opacity: 0.6,
+                            transition: 'opacity 0.15s, background-color 0.15s, color 0.15s',
+                            fontFamily: 'var(--font-inter), sans-serif',
+                            fontWeight: 500,
+                          }}
+                          onMouseEnter={(e) => {
+                            e.currentTarget.style.opacity = '1';
+                            e.currentTarget.style.backgroundColor = 'rgba(0,0,0,0.04)';
+                            e.currentTarget.style.color = 'var(--color-navy)';
+                          }}
+                          onMouseLeave={(e) => {
+                            e.currentTarget.style.opacity = '0.6';
+                            e.currentTarget.style.backgroundColor = 'transparent';
+                            e.currentTarget.style.color = 'var(--color-navy-dim)';
+                          }}
+                        >
+                          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                          Copy
+                        </button>
                       </div>
                     )}
                   </div>
