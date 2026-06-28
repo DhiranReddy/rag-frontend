@@ -308,6 +308,7 @@ export default function ChatTab({
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const [hoveredDoc, setHoveredDoc] = React.useState<string | null>(null);
+  const [previewFile, setPreviewFile] = React.useState<{ filename: string; citationText?: string } | null>(null);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -484,24 +485,38 @@ export default function ChatTab({
                     {!isUser && m.sources && m.sources.length > 0 && (
                       <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', marginTop: '0.75rem' }}>
                         {m.sources.map((src, sIdx) => (
-                          <span
+                          <button
                             key={sIdx}
-                            title={`Cited from ${src}`}
+                            onClick={() => setPreviewFile({ filename: src, citationText: m.text })}
+                            title={`Click to preview ${src}`}
                             style={{
                               padding: '0.2rem 0.6rem',
                               border: '1px solid rgba(0,0,0,0.1)',
                               borderRadius: '9999px',
                               fontSize: '0.72rem',
                               color: 'var(--color-navy-dim)',
+                              backgroundColor: 'transparent',
                               display: 'flex',
                               alignItems: 'center',
                               gap: '4px',
-                              fontFamily: 'var(--font-mono), monospace'
+                              cursor: 'pointer',
+                              fontFamily: 'var(--font-mono), monospace',
+                              transition: 'all 0.15s',
+                            }}
+                            onMouseEnter={(e) => {
+                              e.currentTarget.style.borderColor = 'var(--color-navy)';
+                              e.currentTarget.style.color = 'var(--color-navy)';
+                              e.currentTarget.style.backgroundColor = 'rgba(0,0,0,0.02)';
+                            }}
+                            onMouseLeave={(e) => {
+                              e.currentTarget.style.borderColor = 'rgba(0,0,0,0.1)';
+                              e.currentTarget.style.color = 'var(--color-navy-dim)';
+                              e.currentTarget.style.backgroundColor = 'transparent';
                             }}
                           >
                             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
                             {src.length > 20 ? src.substring(0, 17) + '...' : src}
-                          </span>
+                          </button>
                         ))}
                       </div>
                     )}
@@ -621,6 +636,96 @@ export default function ChatTab({
         </div>
       </div>
       </div>
+
+      {/* ===== PREVIEW DRAWER — Citations & Chunks ===== */}
+      {previewFile && (
+        <div style={{
+          width: '320px',
+          flexShrink: 0,
+          borderLeft: '1px solid rgba(0,0,0,0.07)',
+          backgroundColor: 'var(--color-cream)',
+          display: 'flex',
+          flexDirection: 'column',
+          height: '100%',
+          overflow: 'hidden',
+          animation: 'slideIn 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
+        }}>
+          {/* Header */}
+          <div style={{
+            height: '61.5px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            borderBottom: '1px solid rgba(0,0,0,0.05)',
+            padding: '0 1rem',
+            flexShrink: 0
+          }}>
+            <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--color-navy)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              Document Preview
+            </span>
+            <button
+              onClick={() => setPreviewFile(null)}
+              title="Close preview"
+              style={{
+                background: 'none',
+                border: 'none',
+                color: 'var(--color-navy-dim)',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                padding: '4px',
+                borderRadius: '4px',
+              }}
+              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'rgba(0,0,0,0.05)'}
+              onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+
+          {/* Body Content */}
+          <div style={{ flex: 1, overflowY: 'auto', padding: '1rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+            <div>
+              <div style={{ fontSize: '0.62rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--color-navy-dim)', fontFamily: 'var(--font-inter), sans-serif', fontWeight: 600, marginBottom: '0.25rem' }}>FILE NAME</div>
+              <div style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--color-navy)', wordBreak: 'break-all', fontFamily: 'var(--font-mono), monospace' }}>{previewFile.filename}</div>
+            </div>
+
+            <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+              <div style={{ fontSize: '0.62rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--color-navy-dim)', fontFamily: 'var(--font-inter), sans-serif', fontWeight: 600, marginBottom: '0.5rem' }}>CITATION CONTEXT</div>
+              <div style={{
+                flex: 1,
+                backgroundColor: 'rgba(255,255,255,0.4)',
+                border: '1px solid var(--color-border-light)',
+                borderRadius: '0.5rem',
+                padding: '0.85rem',
+                fontSize: '0.8rem',
+                lineHeight: 1.5,
+                color: 'var(--color-navy)',
+                fontStyle: 'italic',
+                fontFamily: 'var(--font-inter), sans-serif',
+                position: 'relative',
+                overflowY: 'auto'
+              }}>
+                <div style={{ position: 'absolute', top: 0, left: 0, width: '3px', height: '100%', backgroundColor: 'var(--color-navy)' }} />
+                {previewFile.citationText || "No context citation available."}
+              </div>
+            </div>
+
+            {/* Simulated Page View */}
+            <div style={{ padding: '0.75rem', border: '1px solid var(--color-border-light)', borderRadius: '0.5rem', backgroundColor: 'rgba(255,255,255,0.2)' }}>
+              <div style={{ fontSize: '0.7rem', fontWeight: 600, color: 'var(--color-navy)', display: 'flex', alignItems: 'center', gap: '4px', marginBottom: '0.5rem' }}>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                Document Info
+              </div>
+              <p style={{ fontSize: '0.72rem', color: 'var(--color-navy-dim)', margin: 0, lineHeight: 1.4 }}>
+                This chunk was semantically matched against your library's indexed content context.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* ===== RIGHT PANEL — Knowledge Base ===== */}
       <div style={{
         width: '252px',

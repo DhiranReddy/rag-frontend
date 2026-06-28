@@ -10,6 +10,17 @@
   --color-green: #22C55E;
 }
 
+/* ===== DARK THEME (Night Parchment Theme) ===== */
+[data-theme="dark"] {
+  --color-cream: #121318;
+  --color-navy: #ECEAE4;
+  --color-navy-hover: #FFFFFF;
+  --color-navy-dim: #8E8E9F;
+  --color-border: #2B2B33;
+  --color-border-light: rgba(255, 255, 255, 0.06);
+  --color-white: #1C1E2E;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;

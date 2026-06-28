@@ -35,6 +35,23 @@ export default function Sidebar({
   const [searchQuery, setSearchQuery] = useState('');
   const [hoveredThread, setHoveredThread] = useState<string | null>(null);
   const [renderTime, setRenderTime] = useState(0);
+  const [theme, setTheme] = useState<'light' | 'dark'>('light');
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const savedTheme = localStorage.getItem('atlas_theme') as 'light' | 'dark' | null;
+      const initialTheme = savedTheme || 'light';
+      setTheme(initialTheme);
+      document.documentElement.setAttribute('data-theme', initialTheme);
+    }
+  }, []);
+
+  const toggleTheme = () => {
+    const nextTheme = theme === 'light' ? 'dark' : 'light';
+    setTheme(nextTheme);
+    document.documentElement.setAttribute('data-theme', nextTheme);
+    localStorage.setItem('atlas_theme', nextTheme);
+  };
 
   useEffect(() => {
     const initTimer = setTimeout(() => {
@@ -319,6 +336,17 @@ export default function Sidebar({
             {user.email}
           </div>
         </div>
+        <button
+          onClick={toggleTheme}
+          title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+          style={{ background: 'none', border: 'none', color: 'var(--color-navy-dim)', cursor: 'pointer', padding: '0.25rem', flexShrink: 0, display: 'flex', alignItems: 'center' }}
+        >
+          {theme === 'light' ? (
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          ) : (
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          )}
+        </button>
         <button
           onClick={onLogout}
           title="Sign out"
