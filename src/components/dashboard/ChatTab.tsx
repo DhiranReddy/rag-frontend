@@ -770,7 +770,7 @@ export default function ChatTab({
                 Document Info
               </div>
               <p style={{ fontSize: '0.72rem', color: 'var(--color-navy-dim)', margin: 0, lineHeight: 1.4 }}>
-                This chunk was semantically matched against your library's indexed content context.
+                This chunk was semantically matched against your library&apos;s indexed content context.
               </p>
             </div>
           </div>

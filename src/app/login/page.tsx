@@ -17,7 +17,9 @@ export default function LoginPage() {
       const params = new URLSearchParams(window.location.search);
       const err = params.get('error');
       if (err) {
-        setError(err);
+        setTimeout(() => {
+          setError(err);
+        }, 0);
         window.history.replaceState({}, '', '/login');
       }
     }

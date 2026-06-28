@@ -10,7 +10,6 @@ import {
   apiMe,
   apiUpdateProfile,
   apiGetUsage,
-  apiCreateRazorpayPaymentLink,
   apiCreateRazorpayOrder,
   apiVerifyRazorpayPayment,
   apiAuth0Exchange,
@@ -71,6 +70,27 @@ function cleanConversationTitle(query: string): string {
     title = title.substring(0, 30).trim() + '...';
   }
   return title || 'Conversation';
+}
+
+interface RazorpayResponse {
+  razorpay_payment_id: string;
+  razorpay_order_id: string;
+  razorpay_signature: string;
+}
+
+interface RazorpayFailedResponse {
+  error: {
+    description: string;
+  };
+}
+
+interface RazorpayInstance {
+  open(): void;
+  on(event: string, callback: (resp: RazorpayFailedResponse) => void): void;
+}
+
+interface RazorpayConstructor {
+  new (options: unknown): RazorpayInstance;
 }
 
 export default function DashboardPage() {
@@ -322,7 +342,7 @@ export default function DashboardPage() {
   // Upgrade redirect handler (Standard Web Checkout)
   const handleUpgradeToPro = useCallback(async () => {
     if (typeof window === 'undefined') return;
-    const RazorpayClass = (window as any).Razorpay;
+    const RazorpayClass = (window as Window & typeof globalThis & { Razorpay?: RazorpayConstructor }).Razorpay;
     if (!RazorpayClass) {
       showToast('Razorpay payment gateway is loading. Please try again in a moment.', 'error');
       return;
@@ -341,7 +361,7 @@ export default function DashboardPage() {
         name: "Atlas",
         description: "Atlas Pro Subscription - 1 Month",
         order_id: order.order_id,
-        handler: async function (response: any) {
+        handler: async function (response: RazorpayResponse) {
           setUpgrading(true);
           try {
             // 3. Verify signature on backend
@@ -379,7 +399,7 @@ export default function DashboardPage() {
       };
 
       const rzp = new RazorpayClass(options);
-      rzp.on('payment.failed', function (resp: any) {
+      rzp.on('payment.failed', function (resp: RazorpayFailedResponse) {
         showToast(`Payment failed: ${resp.error.description}`, 'error');
         setUpgrading(false);
       });

@@ -41,7 +41,9 @@ export default function Sidebar({
     if (typeof window !== 'undefined') {
       const savedTheme = localStorage.getItem('atlas_theme') as 'light' | 'dark' | null;
       const initialTheme = savedTheme || 'light';
-      setTheme(initialTheme);
+      setTimeout(() => {
+        setTheme(initialTheme);
+      }, 0);
       document.documentElement.setAttribute('data-theme', initialTheme);
     }
   }, []);
