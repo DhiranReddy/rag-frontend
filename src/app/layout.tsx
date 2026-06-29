@@ -31,6 +31,8 @@ export const metadata: Metadata = {
   description: 'The reading room your team forgot it needed.',
 };
 
+const gaId = process.env.NEXT_PUBLIC_GA_ID;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${garamond.variable} ${manrope.variable} ${ibmPlexMono.variable}`}>
@@ -38,7 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
       </body>
-      <GoogleAnalytics gaId="G-XDMYGRFYVY" />
+        {gaId && <GoogleAnalytics gaId={gaId} />}
     </html>
   );
 }

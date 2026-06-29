@@ -1,4 +1,4 @@
-import { getToken } from './auth';
+import { getToken, clearAuth } from './auth';
 
 const rawBase = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8000';
 const BASE = rawBase.endsWith('/') ? rawBase.slice(0, -1) : rawBase;
@@ -25,6 +25,13 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const data = ct.includes('application/json') ? await res.json() : await res.text();
 
   if (!res.ok) {
+    // Auto-logout on expired/invalid token
+    if (res.status === 401 && typeof window !== 'undefined') {
+      clearAuth();
+      window.location.href = '/login?expired=1';
+      throw new ApiError(401, 'Session expired. Please sign in again.');
+    }
+
     const detail =
       typeof data === 'object' ? (data as { detail?: string }).detail ?? JSON.stringify(data) : data;
     throw new ApiError(res.status, String(detail));
