@@ -287,7 +287,8 @@ export default function LoginPage() {
               <button
                 type="button"
                 onClick={() => {
-                  window.location.href = '/auth/login?returnTo=/dashboard';
+                  const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+                  window.location.href = `${apiBase}/auth/oauth/login`;
                 }}
                 style={{
                   width: '100%',
