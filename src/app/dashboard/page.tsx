@@ -828,7 +828,7 @@ export default function DashboardPage() {
         onDeleteThread={handleDeleteThread}
         onLogout={() => {
           clearAuth();
-          window.location.href = '/auth/logout';
+          window.location.href = '/login';
         }}
         usageData={usageData}
         upgrading={upgrading}
