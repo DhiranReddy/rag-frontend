@@ -46,8 +46,17 @@ export interface AuthResponse {
   user: { user_id: string; email: string; name: string; created_at: number };
 }
 
+export interface OtpPendingResponse {
+  status: 'otp_pending';
+  session_id: string;
+  action: 'login' | 'signup';
+  message: string;
+}
+
+export type AuthOrOtpResponse = AuthResponse | OtpPendingResponse;
+
 export function apiLogin(email: string, password: string) {
-  return request<AuthResponse>('/auth/login', {
+  return request<AuthOrOtpResponse>('/auth/login', {
     method: 'POST',
     body: JSON.stringify({ email, password }),
   });
@@ -55,9 +64,28 @@ export function apiLogin(email: string, password: string) {
 
 
 export function apiSignup(email: string, password: string, name?: string) {
-  return request<AuthResponse>('/auth/signup', {
+  return request<AuthOrOtpResponse>('/auth/signup', {
     method: 'POST',
     body: JSON.stringify({ email, password, name }),
+  });
+}
+
+export function apiVerifyOtp(session_id: string, code: string) {
+  return request<AuthResponse>('/auth/verify-otp', {
+    method: 'POST',
+    body: JSON.stringify({ session_id, code }),
+  });
+}
+
+export interface ResendOtpResponse {
+  status: string;
+  message: string;
+}
+
+export function apiResendOtp(session_id: string) {
+  return request<ResendOtpResponse>('/auth/resend-otp', {
+    method: 'POST',
+    body: JSON.stringify({ session_id }),
   });
 }
 
