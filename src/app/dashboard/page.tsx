@@ -770,9 +770,7 @@ export default function DashboardPage() {
         });
         markdown += `\n`;
       }
-      if (msg.confidence !== undefined) {
-        markdown += `*Similarity Confidence Score: ${(msg.confidence * 100).toFixed(1)}%*\n\n`;
-      }
+
       markdown += `---\n\n`;
     });
     

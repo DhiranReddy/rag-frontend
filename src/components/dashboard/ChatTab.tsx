@@ -530,11 +530,7 @@ export default function ChatTab({
                             Time: {m.processingTime.toFixed(2)}s
                           </span>
                         )}
-                        {m.confidence !== undefined && (
-                          <span style={{ fontSize: '0.7rem', color: 'var(--color-navy-dim)', opacity: 0.7 }}>
-                            Confidence: {(m.confidence * 100).toFixed(0)}%
-                          </span>
-                        )}
+
                         <button
                           onClick={() => {
                             navigator.clipboard.writeText(m.text);
