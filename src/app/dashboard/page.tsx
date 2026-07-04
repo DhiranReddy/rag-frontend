@@ -6,7 +6,6 @@ import LibraryTab from '@/components/dashboard/LibraryTab';
 import DiscoverTab from '@/components/dashboard/DiscoverTab';
 import SettingsTab from '@/components/dashboard/SettingsTab';
 import DeleteConfirmModal from '@/components/dashboard/DeleteConfirmModal';
-import { clearAuth } from '@/lib/auth';
 
 const SUPPORTED_EXTENSIONS = [".txt", ".pdf", ".docx", ".csv", ".html", ".htm", ".md"];
 
@@ -15,24 +14,8 @@ function DashboardContent() {
     ready,
     user,
     activeTab,
-    setActiveTab,
-    documents,
-    loadingDocs,
-    uploading,
     fileInputRef,
     handleUploadFiles,
-    threads,
-    activeThreadId,
-    setActiveThreadId,
-    activeThread,
-    inputValue,
-    setInputValue,
-    querying,
-    handleQuery,
-    handleNewConversation,
-    handleDeleteThread,
-    exportConversation,
-    handleTriggerPromptDiscover,
     docToDelete,
     setDocToDelete,
     handleDeleteDocConfirmed,
@@ -44,24 +27,6 @@ function DashboardContent() {
     handleDragLeave,
     handleDragOver,
     handleDrop,
-    usageData,
-    upgrading,
-    handleUpgradeToPro,
-    showToast,
-    temperature,
-    setTemperature,
-    topK,
-    setTopK,
-    profileName,
-    setProfileName,
-    currentPassword,
-    setCurrentPassword,
-    newPassword,
-    setNewPassword,
-    confirmPassword,
-    setConfirmPassword,
-    savingProfile,
-    handleSaveProfile,
   } = useDashboard();
 
   if (!ready || !user) return null;

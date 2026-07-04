@@ -16,7 +16,6 @@ export default function SignupPage() {
   // OTP State variables
   const [otpSessionId, setOtpSessionId] = useState<string | null>(null);
   const [otpCode, setOtpCode] = useState('');
-  const [otpAction, setOtpAction] = useState<'login' | 'signup' | null>(null);
   const [resendCooldown, setResendCooldown] = useState(0);
   const [verifying, setVerifying] = useState(false);
 
@@ -41,7 +40,6 @@ export default function SignupPage() {
       const res = await apiSignup(email.trim().toLowerCase(), password, name.trim() || undefined);
       if ('status' in res && res.status === 'otp_pending') {
         setOtpSessionId(res.session_id);
-        setOtpAction(res.action);
         setResendCooldown(60);
       } else if ('token' in res) {
         setToken(res.token);

@@ -339,7 +339,7 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
 
   const handleUpgradeToPro = useCallback(async () => {
     if (typeof window === 'undefined') return;
-    const RazorpayClass = (window as any).Razorpay as RazorpayConstructor | undefined;
+    const RazorpayClass = (window as unknown as { Razorpay?: RazorpayConstructor }).Razorpay;
     if (!RazorpayClass) {
       showToast('Razorpay payment gateway is loading. Please try again in a moment.', 'error');
       return;
@@ -636,7 +636,7 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
     } finally {
       setQuerying(false);
     }
-  }, [user, activeThreadId, threads, saveThreads, topK, querying, fetchUsage]);
+  }, [user, activeThreadId, threads, saveThreads, topK, querying, fetchUsage, router, showToast]);
 
   const handleNewConversation = useCallback(() => {
     if (!user) return;
