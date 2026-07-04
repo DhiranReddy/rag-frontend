@@ -1,16 +1,10 @@
 'use client';
 import React from 'react';
-import { DocumentInfo } from '@/lib/types';
+import { useDashboard } from '@/context/DashboardContext';
 
-interface DiscoverTabProps {
-  documents: DocumentInfo[];
-  onTriggerPrompt: (prompt: string) => void;
-}
+export default function DiscoverTab() {
+  const { documents, handleTriggerPromptDiscover } = useDashboard();
 
-export default function DiscoverTab({
-  documents,
-  onTriggerPrompt,
-}: DiscoverTabProps) {
   return (
     <div style={{ flex: 1, display: 'flex', flexDirection: 'column', backgroundColor: 'var(--color-cream)', position: 'relative', overflowY: 'auto', padding: '2rem 3rem', height: '100%' }}>
       <div style={{ marginBottom: '2rem' }}>
@@ -33,7 +27,7 @@ export default function DiscoverTab({
         ].map((card, i) => (
           <div
             key={i}
-            onClick={() => onTriggerPrompt(card.query)}
+            onClick={() => handleTriggerPromptDiscover(card.query)}
             style={{
               padding: '1.25rem 1.5rem',
               backgroundColor: 'rgba(255,255,255,0.5)',

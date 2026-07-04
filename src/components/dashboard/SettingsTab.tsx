@@ -1,41 +1,26 @@
 'use client';
 import React from 'react';
+import { useDashboard } from '@/context/DashboardContext';
 
-interface SettingsTabProps {
-  user: { name?: string; email: string };
-  profileName: string;
-  setProfileName: (val: string) => void;
-  currentPassword: string;
-  setCurrentPassword: (val: string) => void;
-  newPassword: string;
-  setNewPassword: (val: string) => void;
-  confirmPassword: string;
-  setConfirmPassword: (val: string) => void;
-  savingProfile: boolean;
-  onSaveProfile: (e: React.FormEvent) => void;
-  temperature: number;
-  setTemperature: (val: number) => void;
-  topK: number;
-  setTopK: (val: number) => void;
-}
+export default function SettingsTab() {
+  const {
+    user,
+    profileName,
+    setProfileName,
+    currentPassword,
+    setCurrentPassword,
+    newPassword,
+    setNewPassword,
+    confirmPassword,
+    setConfirmPassword,
+    savingProfile,
+    handleSaveProfile,
+    temperature,
+    setTemperature,
+    topK,
+    setTopK,
+  } = useDashboard();
 
-export default function SettingsTab({
-  user,
-  profileName,
-  setProfileName,
-  currentPassword,
-  setCurrentPassword,
-  newPassword,
-  setNewPassword,
-  confirmPassword,
-  setConfirmPassword,
-  savingProfile,
-  onSaveProfile,
-  temperature,
-  setTemperature,
-  topK,
-  setTopK,
-}: SettingsTabProps) {
   return (
     <div style={{ flex: 1, display: 'flex', flexDirection: 'column', backgroundColor: 'var(--color-cream)', position: 'relative', overflowY: 'auto', padding: '2rem 3rem', height: '100%' }}>
       <div style={{ marginBottom: '2rem' }}>
@@ -51,7 +36,7 @@ export default function SettingsTab({
         {/* User Profile Settings */}
         <div style={{ backgroundColor: 'rgba(255,255,255,0.4)', border: '1px solid var(--color-border)', borderRadius: '0.75rem', padding: '1.5rem' }}>
           <h3 style={{ fontSize: '1rem', color: 'var(--color-navy)', marginBottom: '1.25rem', fontWeight: 600, fontFamily: 'var(--font-inter), sans-serif' }}>User Profile Details</h3>
-          <form onSubmit={onSaveProfile} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+          <form onSubmit={handleSaveProfile} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
             
             {/* Email Address (Read-only) */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>

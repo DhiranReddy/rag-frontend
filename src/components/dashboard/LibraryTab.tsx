@@ -1,24 +1,20 @@
 'use client';
 import React, { useState } from 'react';
-import { DocumentInfo } from '@/lib/types';
+import { useDashboard } from '@/context/DashboardContext';
 
-interface LibraryTabProps {
-  documents: DocumentInfo[];
-  loadingDocs: boolean;
-  uploading: boolean;
-  onDeleteDoc: (filename: string) => void;
-  onTriggerFileUpload: () => void;
-  onUploadFiles: (files: FileList) => void;
-}
+export default function LibraryTab() {
+  const {
+    documents,
+    loadingDocs,
+    uploading,
+    fileInputRef,
+    setDocToDelete,
+    handleUploadFiles
+  } = useDashboard();
 
-export default function LibraryTab({
-  documents,
-  loadingDocs,
-  uploading,
-  onDeleteDoc,
-  onTriggerFileUpload,
-  onUploadFiles,
-}: LibraryTabProps) {
+  const onTriggerFileUpload = () => fileInputRef.current?.click();
+  const onDeleteDoc = setDocToDelete;
+
   const [isDragging, setIsDragging] = useState(false);
 
   const handleDragOver = (e: React.DragEvent) => {
@@ -34,7 +30,7 @@ export default function LibraryTab({
     e.preventDefault();
     setIsDragging(false);
     if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-      onUploadFiles(e.dataTransfer.files);
+      handleUploadFiles(e.dataTransfer.files);
     }
   };
 

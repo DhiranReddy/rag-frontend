@@ -5,6 +5,7 @@ export interface ChatMessage {
   sources?: string[];
   confidence?: number;
   processingTime?: number;
+  isNew?: boolean;
 }
 
 export interface ChatThread {
