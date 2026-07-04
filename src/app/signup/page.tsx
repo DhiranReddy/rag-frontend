@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { apiSignup, apiVerifyOtp, apiResendOtp } from '@/lib/api';
 import { setToken, setUser } from '@/lib/auth';
+import RAGLogo from '@/components/RAGLogo';
 
 export default function SignupPage() {
   const router = useRouter();
@@ -145,7 +146,7 @@ export default function SignupPage() {
         {/* Form Container */}
         <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0 3.5rem' }}>
           <div style={{ width: '100%', maxWidth: '380px' }}>
-            
+            <RAGLogo size={24} style={{ marginBottom: '1.5rem' }} />
             {otpSessionId ? (
               /* VIEW A: OTP Input Screen */
               <>

@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { apiLogin, apiVerifyOtp, apiResendOtp } from '@/lib/api';
 import { setToken, setUser } from '@/lib/auth';
+import RAGLogo from '@/components/RAGLogo';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -137,37 +138,7 @@ export default function LoginPage() {
         }}
       >
         {/* Top-left logo */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-          <div
-            style={{
-              width: 34,
-              height: 34,
-              borderRadius: '8px',
-              backgroundColor: 'rgba(255,255,255,0.88)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: '1rem',
-              fontFamily: 'var(--font-serif), serif',
-              fontStyle: 'italic',
-              color: 'var(--color-navy)',
-              boxShadow: '0 1px 6px rgba(0,0,0,0.14)',
-            }}
-          >
-            A
-          </div>
-          <span
-            style={{
-              fontFamily: 'var(--font-serif), serif',
-              fontSize: '1.2rem',
-              color: 'rgba(255,255,255,0.92)',
-              textShadow: '0 1px 4px rgba(0,0,0,0.35)',
-              fontWeight: 400,
-            }}
-          >
-            Atlas
-          </span>
-        </div>
+        <RAGLogo dark size={28} />
 
         {/* Bottom quote */}
         <div>
