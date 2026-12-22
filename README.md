@@ -1,6 +1,8 @@
-# Atlas RAG System Frontend
+# Atlas frontend
 
-A modern, responsive, and beautifully styled Next.js interface for interacting with the Atlas RAG API. It features real-time chat querying, document library management (lists, uploads, and deletions), and user session persistence.
+The Next.js website and dashboard for [Atlas](https://atlas.dhiranreddy.cyou): chat with your documents, manage your library (upload, list, delete) and stay signed in between visits.
+
+The API, retrieval and payments live in the backend repo, [project-rag](https://github.com/DhiranReddy/project-rag), which also has the full project overview.
 
 ---
 
