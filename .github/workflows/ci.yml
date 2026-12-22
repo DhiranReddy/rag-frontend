@@ -80,28 +80,13 @@ jobs:
         run: npm run build
 
       # 6. Render Deployment
-      - name: Load Secret Name from YAML
-        id: load-secret
-        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
-        run: |
-          # Use python standard library to parse YAML
-          SECRET_NAME=$(python3 -c "
-          with open('.github/secrets.yml') as f:
-              for line in f:
-                  if 'deploy_hook_secret_name:' in line:
-                      print(line.split(':', 1)[1].strip())
-          ")
-          echo "secret_name=$SECRET_NAME" >> $GITHUB_OUTPUT
-
       - name: Trigger Render Webhook Deploy
         if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
         env:
-          SECRET_NAME: ${{ steps.load-secret.outputs.secret_name }}
-          SECRETS_JSON: ${{ toJSON(secrets) }}
+          DEPLOY_HOOK: ${{ secrets.RENDER_FRONTEND_DEPLOY_HOOK_URL }}
         run: |
-          DECRYPTED_SECRET=$(echo "$SECRETS_JSON" | jq -r --arg name "$SECRET_NAME" '.[$name]')
-          if [ -z "$DECRYPTED_SECRET" ] || [ "$DECRYPTED_SECRET" = "null" ]; then
-            echo "Error: Secret '$SECRET_NAME' is not set in GitHub Secrets. Skipping deploy."
+          if [ -z "$DEPLOY_HOOK" ]; then
+            echo "Error: RENDER_FRONTEND_DEPLOY_HOOK_URL is not set in GitHub Secrets."
             exit 1
           fi
-          curl -f -X POST "$DECRYPTED_SECRET"
+          curl -fsS -X POST "$DEPLOY_HOOK" > /dev/null
