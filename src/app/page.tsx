@@ -61,7 +61,7 @@ export default function LandingPage() {
           }}>
             Atlas indexes the documents you live in — contracts, memos, decks,
             research — and lets you converse with them like a quietly brilliant
-            analyst. Cited. Versioned. Yours.
+            analyst. Cited. Private. Yours.
           </p>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
@@ -104,8 +104,8 @@ export default function LandingPage() {
                   Gross margin climbed from <strong>71% → 76%</strong>, mostly from a renegotiated cloud contract and lower inference costs. FX on EMEA contracts is flagged as the largest unmodeled Q4 risk.
                 </p>
                 <div style={{ display: 'flex', gap: '0.5rem', marginTop: '1rem', flexWrap: 'wrap' }}>
-                  <span style={{ padding: '0.25rem 0.6rem', border: '1px solid rgba(0,0,0,0.1)', borderRadius: '9999px', fontSize: '0.72rem', color: 'var(--color-navy-dim)', fontFamily: 'var(--font-mono), monospace' }}>Q3_Financials.pdf · p.12</span>
-                  <span style={{ padding: '0.25rem 0.6rem', border: '1px solid rgba(0,0,0,0.1)', borderRadius: '9999px', fontSize: '0.72rem', color: 'var(--color-navy-dim)', fontFamily: 'var(--font-mono), monospace' }}>Q3_Financials.pdf · p.27</span>
+                  <span style={{ padding: '0.25rem 0.6rem', border: '1px solid rgba(0,0,0,0.1)', borderRadius: '9999px', fontSize: '0.72rem', color: 'var(--color-navy-dim)', fontFamily: 'var(--font-mono), monospace' }}>Q3_Financials.pdf</span>
+                  <span style={{ padding: '0.25rem 0.6rem', border: '1px solid rgba(0,0,0,0.1)', borderRadius: '9999px', fontSize: '0.72rem', color: 'var(--color-navy-dim)', fontFamily: 'var(--font-mono), monospace' }}>Cloud_Contract.pdf</span>
                 </div>
               </div>
             </div>
@@ -131,10 +131,10 @@ export default function LandingPage() {
       <section className="container">
         <div className="stats-row">
           {[
-            { value: '0.4s', label: 'MEDIAN RETRIEVAL' },
-            { value: '98.6%', label: 'CITATION ACCURACY' },
-            { value: '12+', label: 'DOCUMENT FORMATS' },
-            { value: 'SOC 2', label: 'TYPE II AUDITED' },
+            { value: '6', label: 'DOCUMENT FORMATS' },
+            { value: '50 MB', label: 'MAXIMUM FILE SIZE' },
+            { value: 'Every', label: 'ANSWER LISTS ITS SOURCES' },
+            { value: 'Per user', label: 'DOCUMENT ACCESS' },
           ].map((stat, i) => (
             <div key={i} className="stat-item">
               <h3>{stat.value}</h3>
@@ -164,10 +164,10 @@ export default function LandingPage() {
             </div>
             <h3 style={{ fontSize: '2.2rem' }}>Reads like a research librarian.</h3>
             <p style={{ flex: 1 }}>
-              Atlas indexes every paragraph, footnote, and table — then traces every answer back to the exact page it came from. No hallucinations. No vibes.
+              Atlas reads your files, finds the passages that match your question, and names the documents each answer came from, so you can check it yourself.
             </p>
             <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginTop: '3rem' }}>
-              {['PDF', 'DOCX', 'TXT', 'MD', 'CSV', 'Pages'].map(f => (
+              {['PDF', 'DOCX', 'TXT', 'MD', 'CSV', 'HTML'].map(f => (
                 <span key={f} className="feature-pill">{f}</span>
               ))}
             </div>
@@ -179,16 +179,16 @@ export default function LandingPage() {
               <div className="card-icon">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
               </div>
-              <h3>Sub-second context.</h3>
-              <p>Hybrid vector + lexical retrieval keeps answers grounded and fast.</p>
+              <h3>Search by meaning.</h3>
+              <p>Vector search finds relevant passages even when your wording doesn&apos;t match the document.</p>
             </div>
 
             <div className="feature-card card-light" style={{ flex: 1 }}>
               <div className="card-icon">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-navy)" strokeWidth="1.5"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
               </div>
-              <h3>Every claim, cited.</h3>
-              <p>Inline references with page numbers, hover previews, and source pinning.</p>
+              <h3>Sources on every answer.</h3>
+              <p>Each answer lists the files it used. Click one to preview it.</p>
             </div>
           </div>
         </div>
@@ -203,7 +203,7 @@ export default function LandingPage() {
             <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '2.5rem', background: 'linear-gradient(transparent, rgba(0,0,0,0.72))' }}>
               <h3 style={{ color: 'white', fontSize: '2rem', marginBottom: '0.75rem' }}>A workspace, not a chatbot.</h3>
               <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '0.9rem', lineHeight: '1.65', fontFamily: 'var(--font-inter), sans-serif' }}>
-                Pin documents to a thread. Compare versions. Annotate. Share with a teammate — they pick up exactly where you left off.
+                Keep your files and questions in one place, ask follow-ups in context, and export a conversation to Markdown.
               </p>
             </div>
           </div>
@@ -215,7 +215,7 @@ export default function LandingPage() {
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-navy)" strokeWidth="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
               </div>
               <h3>Private by construction.</h3>
-              <p>Documents stay scoped to your workspace. Embeddings are never shared across tenants.</p>
+              <p>Every search is limited to the signed-in user&apos;s own documents.</p>
             </div>
 
             <div className="feature-card card-light" style={{ flex: 1 }}>
@@ -223,7 +223,7 @@ export default function LandingPage() {
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-navy)" strokeWidth="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
               </div>
               <h3>Multi-format, fluent.</h3>
-              <p>PDF, DOCX, MD, CSV, TXT — parsed with structure intact, not flattened to soup.</p>
+              <p>Upload PDF, DOCX, MD, CSV, TXT or HTML files.</p>
             </div>
           </div>
         </div>
@@ -242,21 +242,21 @@ export default function LandingPage() {
               <div className="step-number">01</div>
               <div>
                 <h3>Upload anything</h3>
-                <p>Drag in PDFs, DOCX, MD, CSV, TXT. Atlas parses structure, tables, and footnotes — not just text.</p>
+                <p>Drag in PDF, DOCX, MD, CSV, TXT or HTML files. Atlas extracts the text and indexes it.</p>
               </div>
             </div>
             <div className="workflow-step">
               <div className="step-number">02</div>
               <div>
                 <h3>Ask in prose</h3>
-                <p>No prompt engineering. Ask the question you&apos;d ask a smart colleague. Atlas answers with citations.</p>
+                <p>No prompt engineering. Ask the question you&apos;d ask a smart colleague. Atlas answers and lists its sources.</p>
               </div>
             </div>
             <div className="workflow-step" style={{ borderBottom: 'none' }}>
               <div className="step-number">03</div>
               <div>
                 <h3>Keep the thread</h3>
-                <p>Conversations persist. Documents stay pinned. Versions are tracked. Your context compounds.</p>
+                <p>Ask follow-up questions. Atlas uses your recent messages as context, and chats stay saved in your browser.</p>
               </div>
             </div>
           </div>
@@ -271,7 +271,7 @@ export default function LandingPage() {
           <i style={{ color: 'var(--color-navy-dim)' }}>Upgrade only when it matters.</i>
         </h2>
         <p style={{ fontSize: '1.05rem', color: 'var(--color-navy-dim)', marginBottom: '3rem', maxWidth: '560px', margin: '0 auto 3rem', lineHeight: '1.7', fontFamily: 'var(--font-inter), sans-serif', fontWeight: 400 }}>
-          Atlas Personal is free forever. Teams scale onto a per-seat plan when the work demands shared context.
+          Atlas Personal is free with weekly limits. Pro removes them.
         </p>
         <button className="btn btn-primary" onClick={handleNav} style={{ padding: '0.85rem 2rem', fontSize: '0.95rem' }}>
           Create your workspace <span style={{ opacity: 0.7 }}>↗</span>

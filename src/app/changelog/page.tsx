@@ -11,7 +11,6 @@ export default function ChangelogPage() {
       changes: [
         'Razorpay checkout integration for easy upgrade to Atlas Pro (₹830/month).',
         'Added dynamic multi-file upload queuing with precise live progress bars.',
-        'Optimized lexical index lookup, improving query latency from 0.8s down to 0.4s.',
         'Added safety thresholds preventing upload and chat operations on limit hit with toast overrides.',
         'Enhanced responsiveness for bento capabilities grid on mobile screens.'
       ]
@@ -20,13 +19,12 @@ export default function ChangelogPage() {
       version: 'v1.0.0',
       date: 'July 4, 2026',
       title: 'Initial Release: The Quiet Reading Room',
-      description: 'Atlas goes live, featuring our proprietary document ingestion parser and chat interface.',
+      description: 'Atlas goes live, with document upload and a chat interface.',
       changes: [
-        'Multi-format file parsing: Native PDF text coordinates mapping, docx structure detection, CSV tabular scanning, and clean markdown processing.',
-        'Hybrid semantic-lexical query engine grounding all answers with precise inline cited references.',
-        'Thread history logs saved locally in secure workspace buckets.',
-        'Export conversations instantly to structured markdown formats for reporting.',
-        'Full SOC 2 compliance frameworks established for data tenant boundaries.'
+        'Text extraction from PDF, DOCX, CSV, HTML, Markdown and plain text files.',
+        'Vector search over your documents, with the source files listed on each answer.',
+        'Conversations saved in your browser.',
+        'Export conversations instantly to structured markdown formats for reporting.'
       ]
     }
   ];
@@ -54,7 +52,7 @@ export default function ChangelogPage() {
             lineHeight: '1.7',
             fontFamily: 'var(--font-inter), sans-serif',
           }}>
-            We iterate continuously, polishing details, squeezing out milliseconds of latency, and expanding our ingestion capacity. Keep track of what we have built.
+            What has changed in Atlas, and when.
           </p>
         </div>
 

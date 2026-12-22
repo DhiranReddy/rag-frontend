@@ -5,7 +5,7 @@ export default function DPAPage() {
   const sections = [
     {
       title: '1. Object & Scope of Processing',
-      content: 'This Data Processing Addendum ("DPA") applies to the processing of personal data uploaded by users to the Atlas interface. It forms an integral part of the Terms of Service between Atlas Knowledge Systems, Inc. and the customer, regulating data protection compliance in accordance with GDPR, UK GDPR, and other applicable laws.'
+      content: 'This Data Processing Addendum ("DPA") applies to the processing of personal data uploaded by users to the Atlas interface. It forms an integral part of the Terms of Service between Atlas, an independent project run by Dhiran Reddy, and the customer, regulating data protection compliance in accordance with GDPR, UK GDPR, and other applicable laws.'
     },
     {
       title: '2. Controller & Processor Roles',
@@ -13,7 +13,7 @@ export default function DPAPage() {
     },
     {
       title: '3. Technical & Organizational Measures',
-      content: 'Atlas implements robust security frameworks, including tenant-isolated vector namespaces, HTTPS transit layers, encrypted document storage, multi-factor authorization systems, and strict log controls. Our team does not manually read customer data unless authorized for technical support.'
+      content: 'Atlas filters every document search by account, serves its site over HTTPS, checks new accounts with an emailed code, and stores passwords as salted hashes. Our team does not manually read customer data unless authorized for technical support.'
     },
     {
       title: '4. Subprocessors',

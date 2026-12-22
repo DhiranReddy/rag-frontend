@@ -56,15 +56,15 @@ export default function PricingPage() {
               <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.8rem', fontFamily: 'var(--font-inter), sans-serif', fontSize: '0.9rem', color: 'var(--color-navy)' }}>
                 <li style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-green)" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>
-                  Up to 5 documents active
+                  5 uploads per week
                 </li>
                 <li style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-green)" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>
-                  50 queries per day
+                  35 questions per week
                 </li>
                 <li style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-green)" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>
-                  10 MB maximum file size
+                  50 MB maximum file size
                 </li>
                 <li style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-green)" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>
@@ -93,19 +93,19 @@ export default function PricingPage() {
               <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.8rem', fontFamily: 'var(--font-inter), sans-serif', fontSize: '0.9rem', color: 'rgba(255,255,255,0.9)' }}>
                 <li style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-green)" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>
-                  Unlimited documents active
+                  Unlimited uploads
                 </li>
                 <li style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-green)" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>
-                  Unlimited queries per day
+                  Unlimited questions
                 </li>
                 <li style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-green)" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>
-                  100 MB maximum file size
+                  50 MB maximum file size
                 </li>
                 <li style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-green)" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>
-                  Priority hybrid indexing & adjustable models
+                  Same search and models as Personal
                 </li>
               </ul>
             </div>
@@ -123,9 +123,9 @@ export default function PricingPage() {
           
           <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '2rem' }}>
             <div>
-              <h4 style={{ fontSize: '1.1rem', marginBottom: '0.5rem', color: 'var(--color-navy)', fontWeight: 600 }}>How does document counting work?</h4>
+              <h4 style={{ fontSize: '1.1rem', marginBottom: '0.5rem', color: 'var(--color-navy)', fontWeight: 600 }}>How do the free limits work?</h4>
               <p style={{ color: 'var(--color-navy-dim)', fontSize: '0.92rem', lineHeight: '1.6' }}>
-                On the Free plan, you can have up to 5 documents in your repository. If you reach this limit, you can delete old files to free up space, or upgrade to Pro for unlimited files.
+                The free plan allows 5 uploads and 35 questions a week. Limits reset every Monday (UTC). Pro removes both limits.
               </p>
             </div>
             <div>
@@ -135,9 +135,9 @@ export default function PricingPage() {
               </p>
             </div>
             <div>
-              <h4 style={{ fontSize: '1.1rem', marginBottom: '0.5rem', color: 'var(--color-navy)', fontWeight: 600 }}>Can I downgrade back to Free anytime?</h4>
+              <h4 style={{ fontSize: '1.1rem', marginBottom: '0.5rem', color: 'var(--color-navy)', fontWeight: 600 }}>Does Pro renew automatically?</h4>
               <p style={{ color: 'var(--color-navy-dim)', fontSize: '0.92rem', lineHeight: '1.6' }}>
-                Yes. If you choose to downgrade, your account remains Pro until the end of your billing cycle. After that, you will return to Personal tier limits.
+                No. Pro is a single payment, and you are not charged again automatically.
               </p>
             </div>
           </div>

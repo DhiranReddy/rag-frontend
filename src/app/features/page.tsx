@@ -16,8 +16,8 @@ export default function FeaturesPage() {
             color: 'var(--color-navy)',
             fontFamily: 'var(--font-serif), Georgia, serif',
           }}>
-            Rigorous parsing.<br />
-            <i style={{ color: 'var(--color-navy-dim)' }}>Sub-second citation.</i>
+            Your documents.<br />
+            <i style={{ color: 'var(--color-navy-dim)' }}>Answers with sources.</i>
           </h1>
           <p style={{
             fontSize: '1.15rem',
@@ -25,7 +25,7 @@ export default function FeaturesPage() {
             lineHeight: '1.7',
             fontFamily: 'var(--font-inter), sans-serif',
           }}>
-            Atlas was designed from the ground up for teams who cannot afford vibes, guesses, or hallucinations. We parse with structure intact, retrieve with speed, and ground every single answer in verifiable truth.
+            Atlas answers questions from the files you upload and shows which files it used. It can still make mistakes, so check the source when an answer matters.
           </p>
         </div>
 
@@ -42,9 +42,9 @@ export default function FeaturesPage() {
                 <polyline points="10 9 9 9 8 9"/>
               </svg>
             </div>
-            <h3>Structured Parser Engine</h3>
+            <h3>Six file formats</h3>
             <p>
-              Unlike standard tools that flatten files into unstructured text soup, Atlas preserves tables, footnotes, hierarchical headings, and metadata. Whether it is a multi-page PDF, a Word document, or a complex CSV, your data structures remain intact.
+              Atlas extracts text from PDF, DOCX, CSV, HTML, Markdown and plain text files, then splits it into overlapping passages so an idea isn&apos;t cut off at a boundary.
             </p>
           </div>
 
@@ -57,9 +57,9 @@ export default function FeaturesPage() {
                 <line x1="8" y1="11" x2="14" y2="11"/>
               </svg>
             </div>
-            <h3>Hybrid Vector & Lexical Retrieval</h3>
+            <h3>Search by meaning</h3>
             <p>
-              Atlas combines vector embeddings (for semantic meaning and conceptual connections) with traditional lexical keyword searching. This double-layered grounding guarantees that specific figures, codes, or terms are never missed or confused.
+              Vector search matches the meaning of your question, not only its words. It can miss exact codes or IDs, so quote them in full when you search for one.
             </p>
           </div>
 
@@ -69,9 +69,9 @@ export default function FeaturesPage() {
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
               </svg>
             </div>
-            <h3>Tenant-Isolated Embeddings</h3>
+            <h3>Private to your account</h3>
             <p>
-              Security is our core engineering guideline. All documents uploaded to your workspace are encrypted at rest (AES-256) and in transit (TLS 1.3). Vector databases are partitioned per account, ensuring data never crosses tenant boundaries.
+              Every document is stored with its owner, and every search is filtered to the signed-in user. Ownership is checked on the server, never taken from the browser.
             </p>
           </div>
 
@@ -82,10 +82,10 @@ export default function FeaturesPage() {
           <div style={{ maxWidth: '650px' }}>
             <div className="section-label" style={{ color: 'rgba(255,255,255,0.4)' }}>A Workspace, Not Just A Bot</div>
             <h2 style={{ fontSize: '2.2rem', marginBottom: '1.25rem', color: 'var(--color-white)' }}>
-              Pin documents. Compare versions. Converse contextually.
+              Upload. Ask. Follow up.
             </h2>
             <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '1rem', lineHeight: '1.7', marginBottom: '2rem' }}>
-              Unlike simple conversational LLM interfaces, Atlas is a dedicated research environment. You can pin files to active threads, visually see citation highlights, adjust temperature or retrieval density parameters on the fly, and export your compiled findings directly to clean Markdown formats.
+              Keep separate conversations, choose how many passages Atlas reads for each question, preview the source files, and export a conversation to Markdown.
             </p>
             <div style={{ display: 'flex', gap: '0.8rem', flexWrap: 'wrap' }}>
               {['PDF', 'DOCX', 'TXT', 'MD', 'CSV', 'HTML'].map(f => (
@@ -98,15 +98,15 @@ export default function FeaturesPage() {
         {/* Detailed capabilities sections */}
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4rem', borderTop: '1px solid var(--color-border-light)', paddingTop: '4rem' }}>
           <div>
-            <h3 style={{ fontSize: '1.8rem', marginBottom: '1rem', color: 'var(--color-navy)' }}>High-Accuracy Inline Citations</h3>
+            <h3 style={{ fontSize: '1.8rem', marginBottom: '1rem', color: 'var(--color-navy)' }}>Sources you can open</h3>
             <p style={{ color: 'var(--color-navy-dim)', fontSize: '0.95rem', lineHeight: '1.65' }}>
-              Every claim made by the assistant is tied directly to a source file chunk. The chat interface displays exact PDF page coordinates, table rows, or markdown paragraphs, which you can hover over to preview the raw source context.
+              Each answer lists the files it drew on, and you can click a file to preview it. Sources are tracked per file, not per page.
             </p>
           </div>
           <div>
-            <h3 style={{ fontSize: '1.8rem', marginBottom: '1rem', color: 'var(--color-navy)' }}>Extensible Knowledge Retention</h3>
+            <h3 style={{ fontSize: '1.8rem', marginBottom: '1rem', color: 'var(--color-navy)' }}>Follow-up questions</h3>
             <p style={{ color: 'var(--color-navy-dim)', fontSize: '0.95rem', lineHeight: '1.65' }}>
-              Atlas keeps histories of all threads and versioning records. When you upload a newer version of a document, Atlas tracks the changes, letting you query across files or target specific historic revisions, preserving institutional knowledge.
+              Atlas uses your recent messages as context, so you can ask a follow-up without repeating yourself. Chats are saved in your browser, not on other devices. Uploading a file with the same name replaces it in your library.
             </p>
           </div>
         </div>

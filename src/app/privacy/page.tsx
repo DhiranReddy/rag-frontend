@@ -5,19 +5,19 @@ export default function PrivacyPage() {
   const sections = [
     {
       title: '1. Introduction',
-      content: 'Welcome to Atlas. We respect your privacy and are committed to protecting your personal data. This privacy policy describes how Atlas Knowledge Systems, Inc. ("we", "us", or "our") collects, uses, and shares your data when you use the Atlas interface, APIs, and workspace environments.'
+      content: 'Welcome to Atlas. We respect your privacy and are committed to protecting your personal data. This privacy policy describes how Atlas, an independent project run by Dhiran Reddy ("we", "us", or "our") collects, uses, and shares your data when you use the Atlas interface, APIs, and workspace environments.'
     },
     {
       title: '2. Information We Collect',
-      content: 'We collect account details (name, email, authentication tokens) to manage active login sessions. When you upload files to your workspace (including PDFs, DOCX, CSV, MD, and TXT format), we extract, chunk, and index the text content. We also collect query history logs within active conversation threads for rendering your dashboard.'
+      content: 'We collect account details (name, email, authentication tokens) to manage active login sessions. When you upload files to your workspace (including PDFs, DOCX, CSV, MD, and TXT format), we extract, chunk, and index the text content. Your conversations are saved in your own browser. Your questions, recent messages and matching passages are sent to our server and an AI provider to produce each answer.'
     },
     {
       title: '3. Data Processing & Document Sandboxing',
-      content: 'All documents uploaded to your account are tenant-isolated. We do not inspect your document content, and we strictly enforce database partitioned scope checking. Furthermore, we maintain a Zero Model Training policy: your uploaded text files are never used to train public foundation models.'
+      content: 'All documents uploaded to your account are tenant-isolated. Every search is filtered to your account. We do not use your files to train models. Passages are sent to an outside AI provider to answer your questions, and that provider has its own data policy.'
     },
     {
       title: '4. Data Retention & Deletion',
-      content: 'You retain full ownership of your data. You can delete individual documents or clear entire conversation threads through the dashboard controls. When deletion is requested, the text assets, embeddings, and references are permanently erased from our vector indexes and file systems within 24 hours.'
+      content: 'You retain full ownership of your data. You can delete individual documents or clear entire conversation threads through the dashboard controls. When deletion is requested, the text assets, embeddings, and references are removed from our search index and file storage straight away; backups kept by hosting providers may last longer.'
     },
     {
       title: '5. Rights & Governance',

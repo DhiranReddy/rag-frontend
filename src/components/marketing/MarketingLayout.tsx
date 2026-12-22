@@ -97,7 +97,7 @@ export default function MarketingLayout({ children }: MarketingLayoutProps) {
             Atlas
           </div>
           <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', position: 'relative', zIndex: 1 }}>
-            <span style={{ fontSize: '0.78rem', fontFamily: 'var(--font-mono), monospace', color: 'rgba(255,255,255,0.28)' }}>© 2026 Atlas Knowledge Systems.</span>
+            <span style={{ fontSize: '0.78rem', fontFamily: 'var(--font-mono), monospace', color: 'rgba(255,255,255,0.28)' }}>© 2026 Atlas, by Dhiran Reddy.</span>
             <span style={{ fontSize: '0.78rem', fontFamily: 'var(--font-mono), monospace', color: 'rgba(255,255,255,0.28)' }}>Made with quiet conviction.</span>
           </div>
         </div>

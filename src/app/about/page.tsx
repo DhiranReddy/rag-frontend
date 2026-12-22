@@ -25,7 +25,7 @@ export default function AboutPage() {
             lineHeight: '1.7',
             fontFamily: 'var(--font-inter), sans-serif',
           }}>
-            At Atlas Knowledge Systems, we build interfaces for deep work. We believe that professional tools should respect your attention, prioritize accuracy over persuasion, and give you immediate verification of every answer.
+            Atlas is an independent project by Dhiran Reddy, a backend and AI engineer in Bengaluru. It is built on a simple idea: a tool that answers from your documents should always show which ones it used.
           </p>
         </div>
 
@@ -37,7 +37,7 @@ export default function AboutPage() {
               The modern web is filled with chatbots that generate summaries without context. You ask a question, and you receive paragraphs of plausible-sounding text, but no way to know where it came from. For serious professionals — analysts, lawyers, founders, and researchers — this is not just unhelpful; it is high-risk.
             </p>
             <p style={{ color: 'var(--color-navy-dim)', fontSize: '1rem', lineHeight: '1.75', marginBottom: '1.5rem', fontFamily: 'var(--font-inter), sans-serif' }}>
-              We built Atlas as a <strong>reading room</strong> rather than a chatbot. It is a workspace that focuses on indexing your primary documents, mapping their layout, and providing sub-second semantic retrieval. When Atlas answers a question, it acts as a quietly brilliant analyst, pointing directly to the exact file and page number.
+              We built Atlas as a <strong>reading room</strong> rather than a chatbot. It indexes the documents you upload and searches them by meaning. When Atlas answers a question, it points to the files the answer came from.
             </p>
           </div>
 
@@ -50,16 +50,16 @@ export default function AboutPage() {
             </div>
             
             <div style={{ borderLeft: '3px solid var(--color-navy)', paddingLeft: '1.5rem' }}>
-              <h4 style={{ fontSize: '1.1rem', marginBottom: '0.5rem', color: 'var(--color-navy)', fontWeight: 600 }}>Citations are Mandatory</h4>
+              <h4 style={{ fontSize: '1.1rem', marginBottom: '0.5rem', color: 'var(--color-navy)', fontWeight: 600 }}>Sources come first</h4>
               <p style={{ color: 'var(--color-navy-dim)', fontSize: '0.92rem', lineHeight: '1.6', fontFamily: 'var(--font-inter), sans-serif' }}>
-                Every claim made within the Atlas environment must carry proof. Grounding is not an afterthought; it is our foundation.
+                Answers list the files they drew on, so you can check them.
               </p>
             </div>
 
             <div style={{ borderLeft: '3px solid var(--color-navy)', paddingLeft: '1.5rem' }}>
               <h4 style={{ fontSize: '1.1rem', marginBottom: '0.5rem', color: 'var(--color-navy)', fontWeight: 600 }}>Security is Architectural</h4>
               <p style={{ color: 'var(--color-navy-dim)', fontSize: '0.92rem', lineHeight: '1.6', fontFamily: 'var(--font-inter), sans-serif' }}>
-                We believe your private documents belong only to you. We partition vector indexes and never use client data to train public models.
+                We believe your private documents belong only to you. Searches are limited to your own account, and your files are not used to train models.
               </p>
             </div>
           </div>
@@ -69,10 +69,10 @@ export default function AboutPage() {
         <div className="feature-card card-light" style={{ padding: '3rem', textAlign: 'center', maxWidth: '800px', margin: '0 auto' }}>
           <h3 style={{ fontFamily: 'var(--font-serif), Georgia, serif', fontWeight: 400, marginBottom: '1rem' }}>Interested in partnering or have questions?</h3>
           <p style={{ color: 'var(--color-navy-dim)', fontSize: '0.95rem', marginBottom: '1.5rem' }}>
-            We would love to discuss how Atlas can help integrate private, cited intelligence into your workspace or firm.
+            Questions, bug reports and feedback are all welcome.
           </p>
           <a href="/contact" className="btn btn-primary" style={{ display: 'inline-flex' }}>
-            Contact the Team
+            Get in touch
           </a>
         </div>
       </section>

@@ -4,20 +4,20 @@ import MarketingLayout from '@/components/marketing/MarketingLayout';
 export default function SecurityPage() {
   const securityPillars = [
     {
-      title: 'Data Partitioning & Multitenancy',
-      description: 'Your workspace database records and vector database indexes are logically partitioned. An account can never read or query the embeddings of another tenant. Scope validation checks run on every single query handler.'
+      title: 'Separated by account',
+      description: 'Each passage is stored with its owner. Listing, searching and deleting are all filtered by the signed-in account on the server.'
     },
     {
-      title: 'Zero Model Training Policy',
-      description: 'We do not train language models on your files. The text extracted from your PDF, docx, CSV, or md documents is sent to inference endpoints strictly as temporary context, and is never saved by our foundation model partners.'
+      title: 'What goes to AI providers',
+      description: 'Atlas does not train models on your files. To answer a question, it sends your question and the matching passages to an outside AI provider, whose own data policy then applies.'
     },
     {
-      title: 'Encryption at Rest & In Transit',
-      description: 'All network connections to the Atlas client and API require TLS 1.3 encryption. Files stored in our knowledge buckets are encrypted using AES-256 with rotation schedules managed by secure key storage.'
+      title: 'Passwords and payments',
+      description: 'Passwords are stored as salted PBKDF2 hashes, never as plain text. Card details go to Razorpay and are not stored by Atlas.'
     },
     {
-      title: 'SOC 2 Type II Audited',
-      description: 'Atlas is built on top of cloud infrastructures audited for compliance with SOC 2 Type II, ISO 27001, and HIPAA frameworks. We adhere to rigorous physical and logical security compliance parameters.'
+      title: 'Protection against hostile text',
+      description: 'Uploaded documents are treated as untrusted input and kept separate from the instructions given to the model. This lowers the risk of prompt injection but does not remove it.'
     }
   ];
 
@@ -35,8 +35,8 @@ export default function SecurityPage() {
             color: 'var(--color-navy)',
             fontFamily: 'var(--font-serif), Georgia, serif',
           }}>
-            Zero trust.<br />
-            <i style={{ color: 'var(--color-navy-dim)' }}>Tenancy isolated.</i>
+            Your files.<br />
+            <i style={{ color: 'var(--color-navy-dim)' }}>Your account only.</i>
           </h1>
           <p style={{
             fontSize: '1.15rem',
@@ -44,7 +44,7 @@ export default function SecurityPage() {
             lineHeight: '1.7',
             fontFamily: 'var(--font-inter), sans-serif',
           }}>
-            Your intelligence layer must remain private. At Atlas, we architect our databases, pipelines, and model APIs with standard multitenant isolation principles, keeping your research safe and under your control.
+            How Atlas handles your documents today. It is an independent project and has not been through a security audit or certification, so please don&apos;t upload confidential, medical or regulated data.
           </p>
         </div>
 
@@ -72,21 +72,21 @@ export default function SecurityPage() {
             <div>
               <h4 style={{ fontSize: '1.1rem', marginBottom: '0.5rem', color: 'var(--color-navy)', fontWeight: 600 }}>Where is my document data stored?</h4>
               <p style={{ color: 'var(--color-navy-dim)', lineHeight: '1.6' }}>
-                All document chunks and database records are hosted in secure, regional clouds located in the United States and India, ensuring low latency and compliance with geographical data sovereignty regulations.
+                Files are kept in Appwrite cloud storage. Extracted text and search data are kept in MongoDB Atlas.
               </p>
             </div>
             
             <div>
               <h4 style={{ fontSize: '1.1rem', marginBottom: '0.5rem', color: 'var(--color-navy)', fontWeight: 600 }}>Who has access to my index queries?</h4>
               <p style={{ color: 'var(--color-navy-dim)', lineHeight: '1.6' }}>
-                Only verified users who possess active tokens for your specific workspace can query or retrieve document references. Atlas support personnel cannot view or search your records unless you explicitly authorize access for a troubleshooting ticket.
+                Other users cannot search your documents. As with most hosted apps, the person who runs Atlas has technical access to the database and file storage.
               </p>
             </div>
 
             <div>
               <h4 style={{ fontSize: '1.1rem', marginBottom: '0.5rem', color: 'var(--color-navy)', fontWeight: 600 }}>How can I request document deletions?</h4>
               <p style={{ color: 'var(--color-navy-dim)', lineHeight: '1.6' }}>
-                When you delete a file in the document library tab, Atlas immediately schedules it for deletion. All original texts, database indexes, and vector embeddings corresponding to that file are wiped completely from our disks within 24 hours.
+                Delete a file in your library and Atlas removes its stored file, text and search data straight away. Backups kept by the hosting providers may last longer.
               </p>
             </div>
           </div>

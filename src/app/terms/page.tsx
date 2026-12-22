@@ -13,11 +13,11 @@ export default function TermsPage() {
     },
     {
       title: '3. Fees, Billing & Upgrades',
-      content: 'Certain services are paid on a subscription basis (e.g. Atlas Pro). All payments are securely processed via Razorpay. Subscriptions are billed monthly and renew automatically. You can cancel your subscription at any time through the dashboard settings. Refunds are subject to our refund policy guidelines.'
+      content: 'Atlas Pro is a paid upgrade. Payments are processed by Razorpay. Each payment is made once and does not renew automatically. For a refund request, contact us by email.'
     },
     {
       title: '4. Acceptable Fair Use',
-      content: 'To maintain system health and low latency, limits are applied to document uploads and daily queries according to your tier. Scripts or bots designed to flood the query handlers or scrape assistant answers are prohibited.'
+      content: 'To maintain system health and low latency, limits are applied to document uploads and weekly queries according to your tier. Scripts or bots designed to flood the query handlers or scrape assistant answers are prohibited.'
     },
     {
       title: '5. Limitation of Liability',
